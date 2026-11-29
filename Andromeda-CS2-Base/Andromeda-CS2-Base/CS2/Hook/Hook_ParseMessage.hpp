@@ -2,11 +2,10 @@
 
 #include <Common/Common.hpp>
 
-class CDemoRecorder;
-class CNetworkSerializerPB;
 class CNetMessagePB;
+class CNetworkMessages;
 
-auto Hook_CDemoRecorder( CDemoRecorder* pDemoRecorder , CNetworkSerializerPB* pSerializer , CNetMessagePB* pNetMessage ) -> bool;
+auto Hook_CNetworkMessages_Serialize( CNetworkMessages* pCNetworkMessages , void* NetMessageHandle_t , CNetMessagePB* pCNetMessagePB ) -> bool;
 
-using CDemoRecorder_t = decltype( &Hook_CDemoRecorder );
-inline CDemoRecorder_t CDemoRecorder_o = nullptr;
+using CNetworkMessages_Serialize_t = decltype( &Hook_CNetworkMessages_Serialize );
+inline CNetworkMessages_Serialize_t CNetworkMessages_Serialize_o = nullptr;

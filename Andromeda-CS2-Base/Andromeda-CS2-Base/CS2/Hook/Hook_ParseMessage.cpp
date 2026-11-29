@@ -8,32 +8,37 @@
 
 #include <CS2/Protobuf/gameevents.pb.h>
 
-auto Hook_CDemoRecorder( CDemoRecorder* pDemoRecorder , CNetworkSerializerPB* pSerializer , CNetMessagePB* pNetMessage ) -> bool
+auto Hook_CNetworkMessages_Serialize( CNetworkMessages* pCNetworkMessages , void* NetMessageHandle_t , CNetMessagePB* pCNetMessagePB ) -> bool
 {
-	if ( pSerializer->messageID == GE_SosStartSoundEvent )
+	CNetMessagePB* pNetProtoMessage = reinterpret_cast<CNetMessagePB*>( (PBYTE)pCNetMessagePB + g_ProtobufMsgOffset );
 	{
-		CMsgSosStartSoundEvent* pMessage = reinterpret_cast<CMsgSosStartSoundEvent*>( (PBYTE)pNetMessage + g_ProtobufMsgOffset );
+		const auto& MessageName = pNetProtoMessage->GetDescriptor()->name();
 
-		if ( pMessage )
+		DEV_LOG( "Hook_CNetworkMessages_Serialize: %s\n" , MessageName.c_str() );
+
+		if ( MessageName == "CMsgSosStartSoundEvent" )
 		{
-			std::string SoundName = "null";
-			Vector3 SoundPos;
-			auto SourceEntityIndex = 0;
+			CMsgSosStartSoundEvent* pMessage = reinterpret_cast<CMsgSosStartSoundEvent*>( pNetProtoMessage );
+			{
+				std::string SoundName = "null";
+				Vector3 SoundPos;
+				auto SourceEntityIndex = 0;
 
-			if ( pMessage->has_source_entity_index() )
-				SourceEntityIndex = pMessage->source_entity_index();
+				if ( pMessage->has_source_entity_index() )
+					SourceEntityIndex = pMessage->source_entity_index();
 
-			if ( pMessage->has_packed_params() && pMessage->packed_params().size() >= 19 && pMessage->packed_params().data() )
-				SoundPos = *(Vector3*)( pMessage->packed_params().data() + 7 );
+				if ( pMessage->has_packed_params() && pMessage->packed_params().size() >= 19 && pMessage->packed_params().data() )
+					SoundPos = *(Vector3*)( pMessage->packed_params().data() + 7 );
 
-			const char* szSoundEventName = SDK::Interfaces::SoundOpSystem()->GetCSoundEventManager()->GetSoundEventName( pMessage->soundevent_hash() );
+				const char* szSoundEventName = SDK::Interfaces::SoundOpSystem()->GetCSoundEventManager()->GetSoundEventName( pMessage->soundevent_hash() );
 
-			if ( szSoundEventName )
-				SoundName = szSoundEventName;
+				if ( szSoundEventName )
+					SoundName = szSoundEventName;
 
-			DEV_LOG( "StartSoundEvent: %i , %s\n" , SourceEntityIndex , SoundName.c_str() );
+				DEV_LOG( "StartSoundEvent: %i , %s\n" , SourceEntityIndex , SoundName.c_str() );
+			}
 		}
 	}
 
-	return CDemoRecorder_o( pDemoRecorder , pSerializer , pNetMessage );
+	return CNetworkMessages_Serialize_o( pCNetworkMessages , NetMessageHandle_t , pCNetMessagePB );
 }

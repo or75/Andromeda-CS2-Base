@@ -7,7 +7,7 @@
 #define CONFIG_FILE					"config.json"
 
 #define CHEAT_NAME					"Andromeda CS2 Base"
-#define CHEAT_VERSION				"2.0.2"
+#define CHEAT_VERSION				"2.0.3"
 
 // Project Buid Config:
 
@@ -27,7 +27,7 @@
 #else
 
 #define ENABLE_CONSOLE_DEBUG		1
-#define DISABLE_INVENTORY			1
+#define DISABLE_INVENTORY			0
 
 #define LOG_SDK						1
 #define LOG_SDK_PATTERN				0
@@ -36,4 +36,3 @@
 #define DUMP_SCHEMA_ALL_OFFSET		0
 
 #endif
-

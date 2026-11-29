@@ -236,6 +236,12 @@ extern CMsgUpdateItemSchemaDefaultTypeInternal _CMsgUpdateItemSchema_default_ins
 class CMsgUseItem;
 struct CMsgUseItemDefaultTypeInternal;
 extern CMsgUseItemDefaultTypeInternal _CMsgUseItem_default_instance_;
+class CMsgVolatileContainerPricesheet;
+struct CMsgVolatileContainerPricesheetDefaultTypeInternal;
+extern CMsgVolatileContainerPricesheetDefaultTypeInternal _CMsgVolatileContainerPricesheet_default_instance_;
+class CMsgVolatileContainerPricesheet_Entry;
+struct CMsgVolatileContainerPricesheet_EntryDefaultTypeInternal;
+extern CMsgVolatileContainerPricesheet_EntryDefaultTypeInternal _CMsgVolatileContainerPricesheet_Entry_default_instance_;
 class CSOEconClaimCode;
 struct CSOEconClaimCodeDefaultTypeInternal;
 extern CSOEconClaimCodeDefaultTypeInternal _CSOEconClaimCode_default_instance_;
@@ -345,6 +351,8 @@ template<> ::CMsgStoreGetUserDataResponse* Arena::CreateMaybeMessage<::CMsgStore
 template<> ::CMsgSystemBroadcast* Arena::CreateMaybeMessage<::CMsgSystemBroadcast>(Arena*);
 template<> ::CMsgUpdateItemSchema* Arena::CreateMaybeMessage<::CMsgUpdateItemSchema>(Arena*);
 template<> ::CMsgUseItem* Arena::CreateMaybeMessage<::CMsgUseItem>(Arena*);
+template<> ::CMsgVolatileContainerPricesheet* Arena::CreateMaybeMessage<::CMsgVolatileContainerPricesheet>(Arena*);
+template<> ::CMsgVolatileContainerPricesheet_Entry* Arena::CreateMaybeMessage<::CMsgVolatileContainerPricesheet_Entry>(Arena*);
 template<> ::CSOEconClaimCode* Arena::CreateMaybeMessage<::CSOEconClaimCode>(Arena*);
 template<> ::CSOEconEquipSlot* Arena::CreateMaybeMessage<::CSOEconEquipSlot>(Arena*);
 template<> ::CSOEconGameAccountClient* Arena::CreateMaybeMessage<::CSOEconGameAccountClient>(Arena*);
@@ -7327,6 +7335,408 @@ class CMsgStoreGetUserDataResponse final :
 };
 // -------------------------------------------------------------------
 
+class CMsgVolatileContainerPricesheet_Entry final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:CMsgVolatileContainerPricesheet.Entry) */ {
+ public:
+  inline CMsgVolatileContainerPricesheet_Entry() : CMsgVolatileContainerPricesheet_Entry(nullptr) {}
+  ~CMsgVolatileContainerPricesheet_Entry() override;
+  explicit PROTOBUF_CONSTEXPR CMsgVolatileContainerPricesheet_Entry(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  CMsgVolatileContainerPricesheet_Entry(const CMsgVolatileContainerPricesheet_Entry& from);
+  CMsgVolatileContainerPricesheet_Entry(CMsgVolatileContainerPricesheet_Entry&& from) noexcept
+    : CMsgVolatileContainerPricesheet_Entry() {
+    *this = ::std::move(from);
+  }
+
+  inline CMsgVolatileContainerPricesheet_Entry& operator=(const CMsgVolatileContainerPricesheet_Entry& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline CMsgVolatileContainerPricesheet_Entry& operator=(CMsgVolatileContainerPricesheet_Entry&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet& unknown_fields() const {
+    return _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance);
+  }
+  inline ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet* mutable_unknown_fields() {
+    return _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const CMsgVolatileContainerPricesheet_Entry& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const CMsgVolatileContainerPricesheet_Entry* internal_default_instance() {
+    return reinterpret_cast<const CMsgVolatileContainerPricesheet_Entry*>(
+               &_CMsgVolatileContainerPricesheet_Entry_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    32;
+
+  friend void swap(CMsgVolatileContainerPricesheet_Entry& a, CMsgVolatileContainerPricesheet_Entry& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(CMsgVolatileContainerPricesheet_Entry* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(CMsgVolatileContainerPricesheet_Entry* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  CMsgVolatileContainerPricesheet_Entry* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<CMsgVolatileContainerPricesheet_Entry>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const CMsgVolatileContainerPricesheet_Entry& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const CMsgVolatileContainerPricesheet_Entry& from) {
+    CMsgVolatileContainerPricesheet_Entry::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(CMsgVolatileContainerPricesheet_Entry* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "CMsgVolatileContainerPricesheet.Entry";
+  }
+  protected:
+  explicit CMsgVolatileContainerPricesheet_Entry(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kKeyFieldNumber = 1,
+    kCostFieldNumber = 2,
+    kTrendFieldNumber = 3,
+    kLowFieldNumber = 4,
+    kHighFieldNumber = 5,
+  };
+  // optional fixed64 key = 1;
+  bool has_key() const;
+  private:
+  bool _internal_has_key() const;
+  public:
+  void clear_key();
+  uint64_t key() const;
+  void set_key(uint64_t value);
+  private:
+  uint64_t _internal_key() const;
+  void _internal_set_key(uint64_t value);
+  public:
+
+  // optional uint32 cost = 2;
+  bool has_cost() const;
+  private:
+  bool _internal_has_cost() const;
+  public:
+  void clear_cost();
+  uint32_t cost() const;
+  void set_cost(uint32_t value);
+  private:
+  uint32_t _internal_cost() const;
+  void _internal_set_cost(uint32_t value);
+  public:
+
+  // optional sint32 trend = 3;
+  bool has_trend() const;
+  private:
+  bool _internal_has_trend() const;
+  public:
+  void clear_trend();
+  int32_t trend() const;
+  void set_trend(int32_t value);
+  private:
+  int32_t _internal_trend() const;
+  void _internal_set_trend(int32_t value);
+  public:
+
+  // optional uint32 low = 4;
+  bool has_low() const;
+  private:
+  bool _internal_has_low() const;
+  public:
+  void clear_low();
+  uint32_t low() const;
+  void set_low(uint32_t value);
+  private:
+  uint32_t _internal_low() const;
+  void _internal_set_low(uint32_t value);
+  public:
+
+  // optional uint32 high = 5;
+  bool has_high() const;
+  private:
+  bool _internal_has_high() const;
+  public:
+  void clear_high();
+  uint32_t high() const;
+  void set_high(uint32_t value);
+  private:
+  uint32_t _internal_high() const;
+  void _internal_set_high(uint32_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:CMsgVolatileContainerPricesheet.Entry)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    uint64_t key_;
+    uint32_t cost_;
+    int32_t trend_;
+    uint32_t low_;
+    uint32_t high_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_base_5fgcmessages_2eproto;
+};
+// -------------------------------------------------------------------
+
+class CMsgVolatileContainerPricesheet final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:CMsgVolatileContainerPricesheet) */ {
+ public:
+  inline CMsgVolatileContainerPricesheet() : CMsgVolatileContainerPricesheet(nullptr) {}
+  ~CMsgVolatileContainerPricesheet() override;
+  explicit PROTOBUF_CONSTEXPR CMsgVolatileContainerPricesheet(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  CMsgVolatileContainerPricesheet(const CMsgVolatileContainerPricesheet& from);
+  CMsgVolatileContainerPricesheet(CMsgVolatileContainerPricesheet&& from) noexcept
+    : CMsgVolatileContainerPricesheet() {
+    *this = ::std::move(from);
+  }
+
+  inline CMsgVolatileContainerPricesheet& operator=(const CMsgVolatileContainerPricesheet& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline CMsgVolatileContainerPricesheet& operator=(CMsgVolatileContainerPricesheet&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet& unknown_fields() const {
+    return _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance);
+  }
+  inline ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet* mutable_unknown_fields() {
+    return _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const CMsgVolatileContainerPricesheet& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const CMsgVolatileContainerPricesheet* internal_default_instance() {
+    return reinterpret_cast<const CMsgVolatileContainerPricesheet*>(
+               &_CMsgVolatileContainerPricesheet_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    33;
+
+  friend void swap(CMsgVolatileContainerPricesheet& a, CMsgVolatileContainerPricesheet& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(CMsgVolatileContainerPricesheet* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(CMsgVolatileContainerPricesheet* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  CMsgVolatileContainerPricesheet* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<CMsgVolatileContainerPricesheet>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const CMsgVolatileContainerPricesheet& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const CMsgVolatileContainerPricesheet& from) {
+    CMsgVolatileContainerPricesheet::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(CMsgVolatileContainerPricesheet* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "CMsgVolatileContainerPricesheet";
+  }
+  protected:
+  explicit CMsgVolatileContainerPricesheet(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  typedef CMsgVolatileContainerPricesheet_Entry Entry;
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kEntriesFieldNumber = 2,
+    kVersionFieldNumber = 1,
+  };
+  // repeated .CMsgVolatileContainerPricesheet.Entry entries = 2;
+  int entries_size() const;
+  private:
+  int _internal_entries_size() const;
+  public:
+  void clear_entries();
+  ::CMsgVolatileContainerPricesheet_Entry* mutable_entries(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::CMsgVolatileContainerPricesheet_Entry >*
+      mutable_entries();
+  private:
+  const ::CMsgVolatileContainerPricesheet_Entry& _internal_entries(int index) const;
+  ::CMsgVolatileContainerPricesheet_Entry* _internal_add_entries();
+  public:
+  const ::CMsgVolatileContainerPricesheet_Entry& entries(int index) const;
+  ::CMsgVolatileContainerPricesheet_Entry* add_entries();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::CMsgVolatileContainerPricesheet_Entry >&
+      entries() const;
+
+  // optional uint32 version = 1;
+  bool has_version() const;
+  private:
+  bool _internal_has_version() const;
+  public:
+  void clear_version();
+  uint32_t version() const;
+  void set_version(uint32_t value);
+  private:
+  uint32_t _internal_version() const;
+  void _internal_set_version(uint32_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:CMsgVolatileContainerPricesheet)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::CMsgVolatileContainerPricesheet_Entry > entries_;
+    uint32_t version_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_base_5fgcmessages_2eproto;
+};
+// -------------------------------------------------------------------
+
 class CMsgUpdateItemSchema final :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:CMsgUpdateItemSchema) */ {
  public:
@@ -7382,7 +7792,7 @@ class CMsgUpdateItemSchema final :
                &_CMsgUpdateItemSchema_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    32;
+    34;
 
   friend void swap(CMsgUpdateItemSchema& a, CMsgUpdateItemSchema& b) {
     a.Swap(&b);
@@ -7582,7 +7992,7 @@ class CMsgGCError final :
                &_CMsgGCError_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    33;
+    35;
 
   friend void swap(CMsgGCError& a, CMsgGCError& b) {
     a.Swap(&b);
@@ -7746,7 +8156,7 @@ class CMsgRequestInventoryRefresh final :
                &_CMsgRequestInventoryRefresh_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    34;
+    36;
 
   friend void swap(CMsgRequestInventoryRefresh& a, CMsgRequestInventoryRefresh& b) {
     a.Swap(&b);
@@ -7872,7 +8282,7 @@ class CMsgUseItem final :
                &_CMsgUseItem_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    35;
+    37;
 
   friend void swap(CMsgUseItem& a, CMsgUseItem& b) {
     a.Swap(&b);
@@ -8086,7 +8496,7 @@ class CMsgReplayUploadedToYouTube final :
                &_CMsgReplayUploadedToYouTube_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    36;
+    38;
 
   friend void swap(CMsgReplayUploadedToYouTube& a, CMsgReplayUploadedToYouTube& b) {
     a.Swap(&b);
@@ -8286,7 +8696,7 @@ class CMsgConsumableExhausted final :
                &_CMsgConsumableExhausted_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    37;
+    39;
 
   friend void swap(CMsgConsumableExhausted& a, CMsgConsumableExhausted& b) {
     a.Swap(&b);
@@ -8446,7 +8856,7 @@ class CMsgItemAcknowledged__DEPRECATED final :
                &_CMsgItemAcknowledged__DEPRECATED_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    38;
+    40;
 
   friend void swap(CMsgItemAcknowledged__DEPRECATED& a, CMsgItemAcknowledged__DEPRECATED& b) {
     a.Swap(&b);
@@ -8696,7 +9106,7 @@ class CMsgSetItemPositions_ItemPosition final :
                &_CMsgSetItemPositions_ItemPosition_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    39;
+    41;
 
   friend void swap(CMsgSetItemPositions_ItemPosition& a, CMsgSetItemPositions_ItemPosition& b) {
     a.Swap(&b);
@@ -8886,7 +9296,7 @@ class CMsgSetItemPositions final :
                &_CMsgSetItemPositions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    40;
+    42;
 
   friend void swap(CMsgSetItemPositions& a, CMsgSetItemPositions& b) {
     a.Swap(&b);
@@ -9052,7 +9462,7 @@ class CMsgGCReportAbuse final :
                &_CMsgGCReportAbuse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    41;
+    43;
 
   friend void swap(CMsgGCReportAbuse& a, CMsgGCReportAbuse& b) {
     a.Swap(&b);
@@ -9307,7 +9717,7 @@ class CMsgGCReportAbuseResponse final :
                &_CMsgGCReportAbuseResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    42;
+    44;
 
   friend void swap(CMsgGCReportAbuseResponse& a, CMsgGCReportAbuseResponse& b) {
     a.Swap(&b);
@@ -9502,7 +9912,7 @@ class CMsgGCNameItemNotification final :
                &_CMsgGCNameItemNotification_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    43;
+    45;
 
   friend void swap(CMsgGCNameItemNotification& a, CMsgGCNameItemNotification& b) {
     a.Swap(&b);
@@ -9697,7 +10107,7 @@ class CMsgGCShowItemsPickedUp final :
                &_CMsgGCShowItemsPickedUp_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    44;
+    46;
 
   friend void swap(CMsgGCShowItemsPickedUp& a, CMsgGCShowItemsPickedUp& b) {
     a.Swap(&b);
@@ -9857,7 +10267,7 @@ class CMsgGCIncrementKillCountResponse final :
                &_CMsgGCIncrementKillCountResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    45;
+    47;
 
   friend void swap(CMsgGCIncrementKillCountResponse& a, CMsgGCIncrementKillCountResponse& b) {
     a.Swap(&b);
@@ -10062,7 +10472,7 @@ class CSOEconItemDropRateBonus final :
                &_CSOEconItemDropRateBonus_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    46;
+    48;
 
   friend void swap(CSOEconItemDropRateBonus& a, CSOEconItemDropRateBonus& b) {
     a.Swap(&b);
@@ -10297,7 +10707,7 @@ class CSOEconItemLeagueViewPass final :
                &_CSOEconItemLeagueViewPass_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    47;
+    49;
 
   friend void swap(CSOEconItemLeagueViewPass& a, CSOEconItemLeagueViewPass& b) {
     a.Swap(&b);
@@ -10502,7 +10912,7 @@ class CSOEconItemEventTicket final :
                &_CSOEconItemEventTicket_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    48;
+    50;
 
   friend void swap(CSOEconItemEventTicket& a, CSOEconItemEventTicket& b) {
     a.Swap(&b);
@@ -10692,7 +11102,7 @@ class CMsgGCStorePurchaseCancel final :
                &_CMsgGCStorePurchaseCancel_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    49;
+    51;
 
   friend void swap(CMsgGCStorePurchaseCancel& a, CMsgGCStorePurchaseCancel& b) {
     a.Swap(&b);
@@ -10852,7 +11262,7 @@ class CMsgGCStorePurchaseCancelResponse final :
                &_CMsgGCStorePurchaseCancelResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    50;
+    52;
 
   friend void swap(CMsgGCStorePurchaseCancelResponse& a, CMsgGCStorePurchaseCancelResponse& b) {
     a.Swap(&b);
@@ -11012,7 +11422,7 @@ class CMsgGCStorePurchaseFinalize final :
                &_CMsgGCStorePurchaseFinalize_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    51;
+    53;
 
   friend void swap(CMsgGCStorePurchaseFinalize& a, CMsgGCStorePurchaseFinalize& b) {
     a.Swap(&b);
@@ -11172,7 +11582,7 @@ class CMsgGCStorePurchaseFinalizeResponse final :
                &_CMsgGCStorePurchaseFinalizeResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    52;
+    54;
 
   friend void swap(CMsgGCStorePurchaseFinalizeResponse& a, CMsgGCStorePurchaseFinalizeResponse& b) {
     a.Swap(&b);
@@ -11356,7 +11766,7 @@ class CMsgGCBannedWordListRequest final :
                &_CMsgGCBannedWordListRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    53;
+    55;
 
   friend void swap(CMsgGCBannedWordListRequest& a, CMsgGCBannedWordListRequest& b) {
     a.Swap(&b);
@@ -11530,7 +11940,7 @@ class CMsgGCRequestAnnouncements final :
                &_CMsgGCRequestAnnouncements_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    54;
+    56;
 
   friend void swap(CMsgGCRequestAnnouncements& a, CMsgGCRequestAnnouncements& b) {
     a.Swap(&b);
@@ -11656,7 +12066,7 @@ class CMsgGCRequestAnnouncementsResponse final :
                &_CMsgGCRequestAnnouncementsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    55;
+    57;
 
   friend void swap(CMsgGCRequestAnnouncementsResponse& a, CMsgGCRequestAnnouncementsResponse& b) {
     a.Swap(&b);
@@ -11881,7 +12291,7 @@ class CMsgGCBannedWord final :
                &_CMsgGCBannedWord_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    56;
+    58;
 
   friend void swap(CMsgGCBannedWord& a, CMsgGCBannedWord& b) {
     a.Swap(&b);
@@ -12076,7 +12486,7 @@ class CMsgGCBannedWordListResponse final :
                &_CMsgGCBannedWordListResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    57;
+    59;
 
   friend void swap(CMsgGCBannedWordListResponse& a, CMsgGCBannedWordListResponse& b) {
     a.Swap(&b);
@@ -12256,7 +12666,7 @@ class CMsgGCToGCBannedWordListBroadcast final :
                &_CMsgGCToGCBannedWordListBroadcast_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    58;
+    60;
 
   friend void swap(CMsgGCToGCBannedWordListBroadcast& a, CMsgGCToGCBannedWordListBroadcast& b) {
     a.Swap(&b);
@@ -12421,7 +12831,7 @@ class CMsgGCToGCBannedWordListUpdated final :
                &_CMsgGCToGCBannedWordListUpdated_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    59;
+    61;
 
   friend void swap(CMsgGCToGCBannedWordListUpdated& a, CMsgGCToGCBannedWordListUpdated& b) {
     a.Swap(&b);
@@ -12581,7 +12991,7 @@ class CMsgGCToGCDirtySDOCache final :
                &_CMsgGCToGCDirtySDOCache_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    60;
+    62;
 
   friend void swap(CMsgGCToGCDirtySDOCache& a, CMsgGCToGCDirtySDOCache& b) {
     a.Swap(&b);
@@ -12756,7 +13166,7 @@ class CMsgGCToGCDirtyMultipleSDOCache final :
                &_CMsgGCToGCDirtyMultipleSDOCache_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    61;
+    63;
 
   friend void swap(CMsgGCToGCDirtyMultipleSDOCache& a, CMsgGCToGCDirtyMultipleSDOCache& b) {
     a.Swap(&b);
@@ -12939,7 +13349,7 @@ class CMsgSDONoMemcached final :
                &_CMsgSDONoMemcached_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    62;
+    64;
 
   friend void swap(CMsgSDONoMemcached& a, CMsgSDONoMemcached& b) {
     a.Swap(&b);
@@ -13065,7 +13475,7 @@ class CMsgGCToGCUpdateSQLKeyValue final :
                &_CMsgGCToGCUpdateSQLKeyValue_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    63;
+    65;
 
   friend void swap(CMsgGCToGCUpdateSQLKeyValue& a, CMsgGCToGCUpdateSQLKeyValue& b) {
     a.Swap(&b);
@@ -13230,7 +13640,7 @@ class CMsgGCToGCIsTrustedServer final :
                &_CMsgGCToGCIsTrustedServer_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    64;
+    66;
 
   friend void swap(CMsgGCToGCIsTrustedServer& a, CMsgGCToGCIsTrustedServer& b) {
     a.Swap(&b);
@@ -13390,7 +13800,7 @@ class CMsgGCToGCIsTrustedServerResponse final :
                &_CMsgGCToGCIsTrustedServerResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    65;
+    67;
 
   friend void swap(CMsgGCToGCIsTrustedServerResponse& a, CMsgGCToGCIsTrustedServerResponse& b) {
     a.Swap(&b);
@@ -13550,7 +13960,7 @@ class CMsgGCToGCBroadcastConsoleCommand final :
                &_CMsgGCToGCBroadcastConsoleCommand_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    66;
+    68;
 
   friend void swap(CMsgGCToGCBroadcastConsoleCommand& a, CMsgGCToGCBroadcastConsoleCommand& b) {
     a.Swap(&b);
@@ -13715,7 +14125,7 @@ class CMsgGCServerVersionUpdated final :
                &_CMsgGCServerVersionUpdated_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    67;
+    69;
 
   friend void swap(CMsgGCServerVersionUpdated& a, CMsgGCServerVersionUpdated& b) {
     a.Swap(&b);
@@ -13875,7 +14285,7 @@ class CMsgGCClientVersionUpdated final :
                &_CMsgGCClientVersionUpdated_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    68;
+    70;
 
   friend void swap(CMsgGCClientVersionUpdated& a, CMsgGCClientVersionUpdated& b) {
     a.Swap(&b);
@@ -14034,7 +14444,7 @@ class CMsgGCToGCWebAPIAccountChanged final :
                &_CMsgGCToGCWebAPIAccountChanged_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    69;
+    71;
 
   friend void swap(CMsgGCToGCWebAPIAccountChanged& a, CMsgGCToGCWebAPIAccountChanged& b) {
     a.Swap(&b);
@@ -14160,7 +14570,7 @@ class CMsgGCToGCRequestPassportItemGrant final :
                &_CMsgGCToGCRequestPassportItemGrant_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    70;
+    72;
 
   friend void swap(CMsgGCToGCRequestPassportItemGrant& a, CMsgGCToGCRequestPassportItemGrant& b) {
     a.Swap(&b);
@@ -14350,7 +14760,7 @@ class CMsgGameServerInfo final :
                &_CMsgGameServerInfo_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    71;
+    73;
 
   friend void swap(CMsgGameServerInfo& a, CMsgGameServerInfo& b) {
     a.Swap(&b);
@@ -14802,7 +15212,7 @@ class CSOEconEquipSlot final :
                &_CSOEconEquipSlot_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    72;
+    74;
 
   friend void swap(CSOEconEquipSlot& a, CSOEconEquipSlot& b) {
     a.Swap(&b);
@@ -15022,7 +15432,7 @@ class CMsgAdjustEquipSlot final :
                &_CMsgAdjustEquipSlot_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    73;
+    75;
 
   friend void swap(CMsgAdjustEquipSlot& a, CMsgAdjustEquipSlot& b) {
     a.Swap(&b);
@@ -15212,7 +15622,7 @@ class CMsgAdjustEquipSlots final :
                &_CMsgAdjustEquipSlots_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    74;
+    76;
 
   friend void swap(CMsgAdjustEquipSlots& a, CMsgAdjustEquipSlots& b) {
     a.Swap(&b);
@@ -15392,7 +15802,7 @@ class CMsgOpenCrate final :
                &_CMsgOpenCrate_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    75;
+    77;
 
   friend void swap(CMsgOpenCrate& a, CMsgOpenCrate& b) {
     a.Swap(&b);
@@ -15612,7 +16022,7 @@ class CSOEconRentalHistory final :
                &_CSOEconRentalHistory_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    76;
+    78;
 
   friend void swap(CSOEconRentalHistory& a, CSOEconRentalHistory& b) {
     a.Swap(&b);
@@ -15832,7 +16242,7 @@ class CMsgAcknowledgeRentalExpiration final :
                &_CMsgAcknowledgeRentalExpiration_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    77;
+    79;
 
   friend void swap(CMsgAcknowledgeRentalExpiration& a, CMsgAcknowledgeRentalExpiration& b) {
     a.Swap(&b);
@@ -21149,6 +21559,222 @@ inline void CMsgStoreGetUserDataResponse::set_allocated_price_sheet(std::string*
 
 // -------------------------------------------------------------------
 
+// CMsgVolatileContainerPricesheet_Entry
+
+// optional fixed64 key = 1;
+inline bool CMsgVolatileContainerPricesheet_Entry::_internal_has_key() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool CMsgVolatileContainerPricesheet_Entry::has_key() const {
+  return _internal_has_key();
+}
+inline void CMsgVolatileContainerPricesheet_Entry::clear_key() {
+  _impl_.key_ = uint64_t{0u};
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline uint64_t CMsgVolatileContainerPricesheet_Entry::_internal_key() const {
+  return _impl_.key_;
+}
+inline uint64_t CMsgVolatileContainerPricesheet_Entry::key() const {
+  // @@protoc_insertion_point(field_get:CMsgVolatileContainerPricesheet.Entry.key)
+  return _internal_key();
+}
+inline void CMsgVolatileContainerPricesheet_Entry::_internal_set_key(uint64_t value) {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.key_ = value;
+}
+inline void CMsgVolatileContainerPricesheet_Entry::set_key(uint64_t value) {
+  _internal_set_key(value);
+  // @@protoc_insertion_point(field_set:CMsgVolatileContainerPricesheet.Entry.key)
+}
+
+// optional uint32 cost = 2;
+inline bool CMsgVolatileContainerPricesheet_Entry::_internal_has_cost() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool CMsgVolatileContainerPricesheet_Entry::has_cost() const {
+  return _internal_has_cost();
+}
+inline void CMsgVolatileContainerPricesheet_Entry::clear_cost() {
+  _impl_.cost_ = 0u;
+  _impl_._has_bits_[0] &= ~0x00000002u;
+}
+inline uint32_t CMsgVolatileContainerPricesheet_Entry::_internal_cost() const {
+  return _impl_.cost_;
+}
+inline uint32_t CMsgVolatileContainerPricesheet_Entry::cost() const {
+  // @@protoc_insertion_point(field_get:CMsgVolatileContainerPricesheet.Entry.cost)
+  return _internal_cost();
+}
+inline void CMsgVolatileContainerPricesheet_Entry::_internal_set_cost(uint32_t value) {
+  _impl_._has_bits_[0] |= 0x00000002u;
+  _impl_.cost_ = value;
+}
+inline void CMsgVolatileContainerPricesheet_Entry::set_cost(uint32_t value) {
+  _internal_set_cost(value);
+  // @@protoc_insertion_point(field_set:CMsgVolatileContainerPricesheet.Entry.cost)
+}
+
+// optional sint32 trend = 3;
+inline bool CMsgVolatileContainerPricesheet_Entry::_internal_has_trend() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000004u) != 0;
+  return value;
+}
+inline bool CMsgVolatileContainerPricesheet_Entry::has_trend() const {
+  return _internal_has_trend();
+}
+inline void CMsgVolatileContainerPricesheet_Entry::clear_trend() {
+  _impl_.trend_ = 0;
+  _impl_._has_bits_[0] &= ~0x00000004u;
+}
+inline int32_t CMsgVolatileContainerPricesheet_Entry::_internal_trend() const {
+  return _impl_.trend_;
+}
+inline int32_t CMsgVolatileContainerPricesheet_Entry::trend() const {
+  // @@protoc_insertion_point(field_get:CMsgVolatileContainerPricesheet.Entry.trend)
+  return _internal_trend();
+}
+inline void CMsgVolatileContainerPricesheet_Entry::_internal_set_trend(int32_t value) {
+  _impl_._has_bits_[0] |= 0x00000004u;
+  _impl_.trend_ = value;
+}
+inline void CMsgVolatileContainerPricesheet_Entry::set_trend(int32_t value) {
+  _internal_set_trend(value);
+  // @@protoc_insertion_point(field_set:CMsgVolatileContainerPricesheet.Entry.trend)
+}
+
+// optional uint32 low = 4;
+inline bool CMsgVolatileContainerPricesheet_Entry::_internal_has_low() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000008u) != 0;
+  return value;
+}
+inline bool CMsgVolatileContainerPricesheet_Entry::has_low() const {
+  return _internal_has_low();
+}
+inline void CMsgVolatileContainerPricesheet_Entry::clear_low() {
+  _impl_.low_ = 0u;
+  _impl_._has_bits_[0] &= ~0x00000008u;
+}
+inline uint32_t CMsgVolatileContainerPricesheet_Entry::_internal_low() const {
+  return _impl_.low_;
+}
+inline uint32_t CMsgVolatileContainerPricesheet_Entry::low() const {
+  // @@protoc_insertion_point(field_get:CMsgVolatileContainerPricesheet.Entry.low)
+  return _internal_low();
+}
+inline void CMsgVolatileContainerPricesheet_Entry::_internal_set_low(uint32_t value) {
+  _impl_._has_bits_[0] |= 0x00000008u;
+  _impl_.low_ = value;
+}
+inline void CMsgVolatileContainerPricesheet_Entry::set_low(uint32_t value) {
+  _internal_set_low(value);
+  // @@protoc_insertion_point(field_set:CMsgVolatileContainerPricesheet.Entry.low)
+}
+
+// optional uint32 high = 5;
+inline bool CMsgVolatileContainerPricesheet_Entry::_internal_has_high() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000010u) != 0;
+  return value;
+}
+inline bool CMsgVolatileContainerPricesheet_Entry::has_high() const {
+  return _internal_has_high();
+}
+inline void CMsgVolatileContainerPricesheet_Entry::clear_high() {
+  _impl_.high_ = 0u;
+  _impl_._has_bits_[0] &= ~0x00000010u;
+}
+inline uint32_t CMsgVolatileContainerPricesheet_Entry::_internal_high() const {
+  return _impl_.high_;
+}
+inline uint32_t CMsgVolatileContainerPricesheet_Entry::high() const {
+  // @@protoc_insertion_point(field_get:CMsgVolatileContainerPricesheet.Entry.high)
+  return _internal_high();
+}
+inline void CMsgVolatileContainerPricesheet_Entry::_internal_set_high(uint32_t value) {
+  _impl_._has_bits_[0] |= 0x00000010u;
+  _impl_.high_ = value;
+}
+inline void CMsgVolatileContainerPricesheet_Entry::set_high(uint32_t value) {
+  _internal_set_high(value);
+  // @@protoc_insertion_point(field_set:CMsgVolatileContainerPricesheet.Entry.high)
+}
+
+// -------------------------------------------------------------------
+
+// CMsgVolatileContainerPricesheet
+
+// optional uint32 version = 1;
+inline bool CMsgVolatileContainerPricesheet::_internal_has_version() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool CMsgVolatileContainerPricesheet::has_version() const {
+  return _internal_has_version();
+}
+inline void CMsgVolatileContainerPricesheet::clear_version() {
+  _impl_.version_ = 0u;
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline uint32_t CMsgVolatileContainerPricesheet::_internal_version() const {
+  return _impl_.version_;
+}
+inline uint32_t CMsgVolatileContainerPricesheet::version() const {
+  // @@protoc_insertion_point(field_get:CMsgVolatileContainerPricesheet.version)
+  return _internal_version();
+}
+inline void CMsgVolatileContainerPricesheet::_internal_set_version(uint32_t value) {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.version_ = value;
+}
+inline void CMsgVolatileContainerPricesheet::set_version(uint32_t value) {
+  _internal_set_version(value);
+  // @@protoc_insertion_point(field_set:CMsgVolatileContainerPricesheet.version)
+}
+
+// repeated .CMsgVolatileContainerPricesheet.Entry entries = 2;
+inline int CMsgVolatileContainerPricesheet::_internal_entries_size() const {
+  return _impl_.entries_.size();
+}
+inline int CMsgVolatileContainerPricesheet::entries_size() const {
+  return _internal_entries_size();
+}
+inline void CMsgVolatileContainerPricesheet::clear_entries() {
+  _impl_.entries_.Clear();
+}
+inline ::CMsgVolatileContainerPricesheet_Entry* CMsgVolatileContainerPricesheet::mutable_entries(int index) {
+  // @@protoc_insertion_point(field_mutable:CMsgVolatileContainerPricesheet.entries)
+  return _impl_.entries_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::CMsgVolatileContainerPricesheet_Entry >*
+CMsgVolatileContainerPricesheet::mutable_entries() {
+  // @@protoc_insertion_point(field_mutable_list:CMsgVolatileContainerPricesheet.entries)
+  return &_impl_.entries_;
+}
+inline const ::CMsgVolatileContainerPricesheet_Entry& CMsgVolatileContainerPricesheet::_internal_entries(int index) const {
+  return _impl_.entries_.Get(index);
+}
+inline const ::CMsgVolatileContainerPricesheet_Entry& CMsgVolatileContainerPricesheet::entries(int index) const {
+  // @@protoc_insertion_point(field_get:CMsgVolatileContainerPricesheet.entries)
+  return _internal_entries(index);
+}
+inline ::CMsgVolatileContainerPricesheet_Entry* CMsgVolatileContainerPricesheet::_internal_add_entries() {
+  return _impl_.entries_.Add();
+}
+inline ::CMsgVolatileContainerPricesheet_Entry* CMsgVolatileContainerPricesheet::add_entries() {
+  ::CMsgVolatileContainerPricesheet_Entry* _add = _internal_add_entries();
+  // @@protoc_insertion_point(field_add:CMsgVolatileContainerPricesheet.entries)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::CMsgVolatileContainerPricesheet_Entry >&
+CMsgVolatileContainerPricesheet::entries() const {
+  // @@protoc_insertion_point(field_list:CMsgVolatileContainerPricesheet.entries)
+  return _impl_.entries_;
+}
+
+// -------------------------------------------------------------------
+
 // CMsgUpdateItemSchema
 
 // optional bytes items_game = 1;
@@ -25603,6 +26229,10 @@ inline void CMsgAcknowledgeRentalExpiration::set_crate_item_id(uint64_t value) {
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

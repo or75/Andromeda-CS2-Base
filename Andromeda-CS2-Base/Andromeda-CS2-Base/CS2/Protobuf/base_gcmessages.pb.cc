@@ -570,6 +570,39 @@ struct CMsgStoreGetUserDataResponseDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CMsgStoreGetUserDataResponseDefaultTypeInternal _CMsgStoreGetUserDataResponse_default_instance_;
+PROTOBUF_CONSTEXPR CMsgVolatileContainerPricesheet_Entry::CMsgVolatileContainerPricesheet_Entry(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_._has_bits_)*/{}
+  , /*decltype(_impl_._cached_size_)*/{}
+  , /*decltype(_impl_.key_)*/uint64_t{0u}
+  , /*decltype(_impl_.cost_)*/0u
+  , /*decltype(_impl_.trend_)*/0
+  , /*decltype(_impl_.low_)*/0u
+  , /*decltype(_impl_.high_)*/0u} {}
+struct CMsgVolatileContainerPricesheet_EntryDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR CMsgVolatileContainerPricesheet_EntryDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~CMsgVolatileContainerPricesheet_EntryDefaultTypeInternal() {}
+  union {
+    CMsgVolatileContainerPricesheet_Entry _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CMsgVolatileContainerPricesheet_EntryDefaultTypeInternal _CMsgVolatileContainerPricesheet_Entry_default_instance_;
+PROTOBUF_CONSTEXPR CMsgVolatileContainerPricesheet::CMsgVolatileContainerPricesheet(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_._has_bits_)*/{}
+  , /*decltype(_impl_._cached_size_)*/{}
+  , /*decltype(_impl_.entries_)*/{}
+  , /*decltype(_impl_.version_)*/0u} {}
+struct CMsgVolatileContainerPricesheetDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR CMsgVolatileContainerPricesheetDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~CMsgVolatileContainerPricesheetDefaultTypeInternal() {}
+  union {
+    CMsgVolatileContainerPricesheet _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CMsgVolatileContainerPricesheetDefaultTypeInternal _CMsgVolatileContainerPricesheet_default_instance_;
 PROTOBUF_CONSTEXPR CMsgUpdateItemSchema::CMsgUpdateItemSchema(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_._has_bits_)*/{}
@@ -1283,7 +1316,7 @@ struct CMsgAcknowledgeRentalExpirationDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CMsgAcknowledgeRentalExpirationDefaultTypeInternal _CMsgAcknowledgeRentalExpiration_default_instance_;
-static ::_pb::Metadata file_level_metadata_base_5fgcmessages_2eproto[78];
+static ::_pb::Metadata file_level_metadata_base_5fgcmessages_2eproto[80];
 static const ::_pb::EnumDescriptor* file_level_enum_descriptors_base_5fgcmessages_2eproto[4];
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_base_5fgcmessages_2eproto = nullptr;
 
@@ -1756,6 +1789,32 @@ const uint32_t TableStruct_base_5fgcmessages_2eproto::offsets[] PROTOBUF_SECTION
   0,
   4,
   1,
+  PROTOBUF_FIELD_OFFSET(::CMsgVolatileContainerPricesheet_Entry, _impl_._has_bits_),
+  PROTOBUF_FIELD_OFFSET(::CMsgVolatileContainerPricesheet_Entry, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::CMsgVolatileContainerPricesheet_Entry, _impl_.key_),
+  PROTOBUF_FIELD_OFFSET(::CMsgVolatileContainerPricesheet_Entry, _impl_.cost_),
+  PROTOBUF_FIELD_OFFSET(::CMsgVolatileContainerPricesheet_Entry, _impl_.trend_),
+  PROTOBUF_FIELD_OFFSET(::CMsgVolatileContainerPricesheet_Entry, _impl_.low_),
+  PROTOBUF_FIELD_OFFSET(::CMsgVolatileContainerPricesheet_Entry, _impl_.high_),
+  0,
+  1,
+  2,
+  3,
+  4,
+  PROTOBUF_FIELD_OFFSET(::CMsgVolatileContainerPricesheet, _impl_._has_bits_),
+  PROTOBUF_FIELD_OFFSET(::CMsgVolatileContainerPricesheet, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::CMsgVolatileContainerPricesheet, _impl_.version_),
+  PROTOBUF_FIELD_OFFSET(::CMsgVolatileContainerPricesheet, _impl_.entries_),
+  0,
+  ~0u,
   PROTOBUF_FIELD_OFFSET(::CMsgUpdateItemSchema, _impl_._has_bits_),
   PROTOBUF_FIELD_OFFSET(::CMsgUpdateItemSchema, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -2313,52 +2372,54 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 428, 438, -1, sizeof(::CSOEconClaimCode)},
   { 442, 450, -1, sizeof(::CMsgStoreGetUserData)},
   { 452, 463, -1, sizeof(::CMsgStoreGetUserDataResponse)},
-  { 468, 477, -1, sizeof(::CMsgUpdateItemSchema)},
-  { 480, 487, -1, sizeof(::CMsgGCError)},
-  { 488, -1, -1, sizeof(::CMsgRequestInventoryRefresh)},
-  { 494, 504, -1, sizeof(::CMsgUseItem)},
-  { 508, 517, -1, sizeof(::CMsgReplayUploadedToYouTube)},
-  { 520, 527, -1, sizeof(::CMsgConsumableExhausted)},
-  { 528, 541, -1, sizeof(::CMsgItemAcknowledged__DEPRECATED)},
-  { 548, 557, -1, sizeof(::CMsgSetItemPositions_ItemPosition)},
-  { 560, -1, -1, sizeof(::CMsgSetItemPositions)},
-  { 567, 580, -1, sizeof(::CMsgGCReportAbuse)},
-  { 587, 596, -1, sizeof(::CMsgGCReportAbuseResponse)},
-  { 599, 608, -1, sizeof(::CMsgGCNameItemNotification)},
-  { 611, 618, -1, sizeof(::CMsgGCShowItemsPickedUp)},
-  { 619, 629, -1, sizeof(::CMsgGCIncrementKillCountResponse)},
-  { 633, 645, -1, sizeof(::CSOEconItemDropRateBonus)},
-  { 651, 661, -1, sizeof(::CSOEconItemLeagueViewPass)},
-  { 665, 674, -1, sizeof(::CSOEconItemEventTicket)},
-  { 677, 684, -1, sizeof(::CMsgGCStorePurchaseCancel)},
-  { 685, 692, -1, sizeof(::CMsgGCStorePurchaseCancelResponse)},
-  { 693, 700, -1, sizeof(::CMsgGCStorePurchaseFinalize)},
-  { 701, 709, -1, sizeof(::CMsgGCStorePurchaseFinalizeResponse)},
-  { 711, 719, -1, sizeof(::CMsgGCBannedWordListRequest)},
-  { 721, -1, -1, sizeof(::CMsgGCRequestAnnouncements)},
-  { 727, 737, -1, sizeof(::CMsgGCRequestAnnouncementsResponse)},
-  { 741, 750, -1, sizeof(::CMsgGCBannedWord)},
-  { 753, 761, -1, sizeof(::CMsgGCBannedWordListResponse)},
-  { 763, 770, -1, sizeof(::CMsgGCToGCBannedWordListBroadcast)},
-  { 771, 778, -1, sizeof(::CMsgGCToGCBannedWordListUpdated)},
-  { 779, 787, -1, sizeof(::CMsgGCToGCDirtySDOCache)},
-  { 789, 797, -1, sizeof(::CMsgGCToGCDirtyMultipleSDOCache)},
-  { 799, -1, -1, sizeof(::CMsgSDONoMemcached)},
-  { 805, 812, -1, sizeof(::CMsgGCToGCUpdateSQLKeyValue)},
-  { 813, 820, -1, sizeof(::CMsgGCToGCIsTrustedServer)},
-  { 821, 828, -1, sizeof(::CMsgGCToGCIsTrustedServerResponse)},
-  { 829, 836, -1, sizeof(::CMsgGCToGCBroadcastConsoleCommand)},
-  { 837, 844, -1, sizeof(::CMsgGCServerVersionUpdated)},
-  { 845, 852, -1, sizeof(::CMsgGCClientVersionUpdated)},
-  { 853, -1, -1, sizeof(::CMsgGCToGCWebAPIAccountChanged)},
-  { 859, 868, -1, sizeof(::CMsgGCToGCRequestPassportItemGrant)},
-  { 871, 895, -1, sizeof(::CMsgGameServerInfo)},
-  { 913, 924, -1, sizeof(::CSOEconEquipSlot)},
-  { 929, 938, -1, sizeof(::CMsgAdjustEquipSlot)},
-  { 941, 949, -1, sizeof(::CMsgAdjustEquipSlots)},
-  { 951, 962, -1, sizeof(::CMsgOpenCrate)},
-  { 967, 978, -1, sizeof(::CSOEconRentalHistory)},
-  { 983, 990, -1, sizeof(::CMsgAcknowledgeRentalExpiration)},
+  { 468, 479, -1, sizeof(::CMsgVolatileContainerPricesheet_Entry)},
+  { 484, 492, -1, sizeof(::CMsgVolatileContainerPricesheet)},
+  { 494, 503, -1, sizeof(::CMsgUpdateItemSchema)},
+  { 506, 513, -1, sizeof(::CMsgGCError)},
+  { 514, -1, -1, sizeof(::CMsgRequestInventoryRefresh)},
+  { 520, 530, -1, sizeof(::CMsgUseItem)},
+  { 534, 543, -1, sizeof(::CMsgReplayUploadedToYouTube)},
+  { 546, 553, -1, sizeof(::CMsgConsumableExhausted)},
+  { 554, 567, -1, sizeof(::CMsgItemAcknowledged__DEPRECATED)},
+  { 574, 583, -1, sizeof(::CMsgSetItemPositions_ItemPosition)},
+  { 586, -1, -1, sizeof(::CMsgSetItemPositions)},
+  { 593, 606, -1, sizeof(::CMsgGCReportAbuse)},
+  { 613, 622, -1, sizeof(::CMsgGCReportAbuseResponse)},
+  { 625, 634, -1, sizeof(::CMsgGCNameItemNotification)},
+  { 637, 644, -1, sizeof(::CMsgGCShowItemsPickedUp)},
+  { 645, 655, -1, sizeof(::CMsgGCIncrementKillCountResponse)},
+  { 659, 671, -1, sizeof(::CSOEconItemDropRateBonus)},
+  { 677, 687, -1, sizeof(::CSOEconItemLeagueViewPass)},
+  { 691, 700, -1, sizeof(::CSOEconItemEventTicket)},
+  { 703, 710, -1, sizeof(::CMsgGCStorePurchaseCancel)},
+  { 711, 718, -1, sizeof(::CMsgGCStorePurchaseCancelResponse)},
+  { 719, 726, -1, sizeof(::CMsgGCStorePurchaseFinalize)},
+  { 727, 735, -1, sizeof(::CMsgGCStorePurchaseFinalizeResponse)},
+  { 737, 745, -1, sizeof(::CMsgGCBannedWordListRequest)},
+  { 747, -1, -1, sizeof(::CMsgGCRequestAnnouncements)},
+  { 753, 763, -1, sizeof(::CMsgGCRequestAnnouncementsResponse)},
+  { 767, 776, -1, sizeof(::CMsgGCBannedWord)},
+  { 779, 787, -1, sizeof(::CMsgGCBannedWordListResponse)},
+  { 789, 796, -1, sizeof(::CMsgGCToGCBannedWordListBroadcast)},
+  { 797, 804, -1, sizeof(::CMsgGCToGCBannedWordListUpdated)},
+  { 805, 813, -1, sizeof(::CMsgGCToGCDirtySDOCache)},
+  { 815, 823, -1, sizeof(::CMsgGCToGCDirtyMultipleSDOCache)},
+  { 825, -1, -1, sizeof(::CMsgSDONoMemcached)},
+  { 831, 838, -1, sizeof(::CMsgGCToGCUpdateSQLKeyValue)},
+  { 839, 846, -1, sizeof(::CMsgGCToGCIsTrustedServer)},
+  { 847, 854, -1, sizeof(::CMsgGCToGCIsTrustedServerResponse)},
+  { 855, 862, -1, sizeof(::CMsgGCToGCBroadcastConsoleCommand)},
+  { 863, 870, -1, sizeof(::CMsgGCServerVersionUpdated)},
+  { 871, 878, -1, sizeof(::CMsgGCClientVersionUpdated)},
+  { 879, -1, -1, sizeof(::CMsgGCToGCWebAPIAccountChanged)},
+  { 885, 894, -1, sizeof(::CMsgGCToGCRequestPassportItemGrant)},
+  { 897, 921, -1, sizeof(::CMsgGameServerInfo)},
+  { 939, 950, -1, sizeof(::CSOEconEquipSlot)},
+  { 955, 964, -1, sizeof(::CMsgAdjustEquipSlot)},
+  { 967, 975, -1, sizeof(::CMsgAdjustEquipSlots)},
+  { 977, 988, -1, sizeof(::CMsgOpenCrate)},
+  { 993, 1004, -1, sizeof(::CSOEconRentalHistory)},
+  { 1009, 1016, -1, sizeof(::CMsgAcknowledgeRentalExpiration)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -2394,6 +2455,8 @@ static const ::_pb::Message* const file_default_instances[] = {
   &::_CSOEconClaimCode_default_instance_._instance,
   &::_CMsgStoreGetUserData_default_instance_._instance,
   &::_CMsgStoreGetUserDataResponse_default_instance_._instance,
+  &::_CMsgVolatileContainerPricesheet_Entry_default_instance_._instance,
+  &::_CMsgVolatileContainerPricesheet_default_instance_._instance,
   &::_CMsgUpdateItemSchema_default_instance_._instance,
   &::_CMsgGCError_default_instance_._instance,
   &::_CMsgRequestInventoryRefresh_default_instance_._instance,
@@ -2541,140 +2604,145 @@ const char descriptor_table_protodef_base_5fgcmessages_2eproto[] PROTOBUF_SECTIO
   "eGetUserDataResponse\022\016\n\006result\030\001 \001(\005\022\033\n\023"
   "currency_deprecated\030\002 \001(\005\022\032\n\022country_dep"
   "recated\030\003 \001(\t\022\033\n\023price_sheet_version\030\004 \001"
-  "(\007\022\023\n\013price_sheet\030\010 \001(\014\"_\n\024CMsgUpdateIte"
-  "mSchema\022\022\n\nitems_game\030\001 \001(\014\022\033\n\023item_sche"
-  "ma_version\030\002 \001(\007\022\026\n\016items_game_url\030\004 \001(\t"
-  "\"!\n\013CMsgGCError\022\022\n\nerror_text\030\001 \001(\t\"\035\n\033C"
-  "MsgRequestInventoryRefresh\"t\n\013CMsgUseIte"
-  "m\022\017\n\007item_id\030\001 \001(\004\022\027\n\017target_steam_id\030\002 "
-  "\001(\006\022\037\n\027gift__potential_targets\030\003 \003(\r\022\032\n\022"
-  "initiator_steam_id\030\005 \001(\006\"d\n\033CMsgReplayUp"
-  "loadedToYouTube\022\023\n\013youtube_url\030\001 \001(\t\022\034\n\024"
-  "youtube_account_name\030\002 \001(\t\022\022\n\nsession_id"
-  "\030\003 \001(\004\".\n\027CMsgConsumableExhausted\022\023\n\013ite"
-  "m_def_id\030\001 \001(\005\"\236\001\n CMsgItemAcknowledged_"
-  "_DEPRECATED\022\022\n\naccount_id\030\001 \001(\r\022\021\n\tinven"
-  "tory\030\002 \001(\r\022\021\n\tdef_index\030\003 \001(\r\022\017\n\007quality"
-  "\030\004 \001(\r\022\016\n\006rarity\030\005 \001(\r\022\016\n\006origin\030\006 \001(\r\022\017"
-  "\n\007item_id\030\007 \001(\004\"\235\001\n\024CMsgSetItemPositions"
-  "\022:\n\016item_positions\030\001 \003(\0132\".CMsgSetItemPo"
-  "sitions.ItemPosition\032I\n\014ItemPosition\022\026\n\016"
-  "legacy_item_id\030\001 \001(\r\022\020\n\010position\030\002 \001(\r\022\017"
-  "\n\007item_id\030\003 \001(\004\"\270\001\n\021CMsgGCReportAbuse\022\027\n"
-  "\017target_steam_id\030\001 \001(\006\022\023\n\013description\030\004 "
-  "\001(\t\022\013\n\003gid\030\005 \001(\004\022\022\n\nabuse_type\030\002 \001(\r\022\024\n\014"
-  "content_type\030\003 \001(\r\022\035\n\025target_game_server"
-  "_ip\030\006 \001(\007\022\037\n\027target_game_server_port\030\007 \001"
-  "(\r\"[\n\031CMsgGCReportAbuseResponse\022\027\n\017targe"
-  "t_steam_id\030\001 \001(\006\022\016\n\006result\030\002 \001(\r\022\025\n\rerro"
-  "r_message\030\003 \001(\t\"f\n\032CMsgGCNameItemNotific"
-  "ation\022\026\n\016player_steamid\030\001 \001(\006\022\026\n\016item_de"
-  "f_index\030\002 \001(\r\022\030\n\020item_name_custom\030\003 \001(\t\""
-  "1\n\027CMsgGCShowItemsPickedUp\022\026\n\016player_ste"
-  "amid\030\001 \001(\006\"|\n CMsgGCIncrementKillCountRe"
-  "sponse\022\037\n\021killer_account_id\030\001 \001(\rB\004\200\246\035\001\022"
-  "\021\n\tnum_kills\030\002 \001(\r\022\020\n\010item_def\030\003 \001(\r\022\022\n\n"
-  "level_type\030\004 \001(\r\"\217\001\n\030CSOEconItemDropRate"
-  "Bonus\022\022\n\naccount_id\030\001 \001(\r\022\027\n\017expiration_"
-  "date\030\002 \001(\007\022\r\n\005bonus\030\003 \001(\002\022\023\n\013bonus_count"
-  "\030\004 \001(\r\022\017\n\007item_id\030\005 \001(\004\022\021\n\tdef_index\030\006 \001"
-  "(\r\"p\n\031CSOEconItemLeagueViewPass\022\030\n\naccou"
-  "nt_id\030\001 \001(\rB\004\200\246\035\001\022\027\n\tleague_id\030\002 \001(\rB\004\200\246"
-  "\035\001\022\r\n\005admin\030\003 \001(\r\022\021\n\titemindex\030\004 \001(\r\"O\n\026"
-  "CSOEconItemEventTicket\022\022\n\naccount_id\030\001 \001"
-  "(\r\022\020\n\010event_id\030\002 \001(\r\022\017\n\007item_id\030\003 \001(\004\"+\n"
-  "\031CMsgGCStorePurchaseCancel\022\016\n\006txn_id\030\001 \001"
-  "(\004\"3\n!CMsgGCStorePurchaseCancelResponse\022"
-  "\016\n\006result\030\001 \001(\r\"-\n\033CMsgGCStorePurchaseFi"
-  "nalize\022\016\n\006txn_id\030\001 \001(\004\"G\n#CMsgGCStorePur"
-  "chaseFinalizeResponse\022\016\n\006result\030\001 \001(\r\022\020\n"
-  "\010item_ids\030\002 \003(\004\"I\n\033CMsgGCBannedWordListR"
-  "equest\022\031\n\021ban_list_group_id\030\001 \001(\r\022\017\n\007wor"
-  "d_id\030\002 \001(\r\"\034\n\032CMsgGCRequestAnnouncements"
-  "\"\202\001\n\"CMsgGCRequestAnnouncementsResponse\022"
-  "\032\n\022announcement_title\030\001 \001(\t\022\024\n\014announcem"
-  "ent\030\002 \001(\t\022\027\n\017nextmatch_title\030\003 \001(\t\022\021\n\tne"
-  "xtmatch\030\004 \001(\t\"u\n\020CMsgGCBannedWord\022\017\n\007wor"
-  "d_id\030\001 \001(\r\022B\n\tword_type\030\002 \001(\0162\022.GC_Banne"
-  "dWordType:\033GC_BANNED_WORD_DISABLE_WORD\022\014"
-  "\n\004word\030\003 \001(\t\"_\n\034CMsgGCBannedWordListResp"
-  "onse\022\031\n\021ban_list_group_id\030\001 \001(\r\022$\n\tword_"
-  "list\030\002 \003(\0132\021.CMsgGCBannedWord\"U\n!CMsgGCT"
-  "oGCBannedWordListBroadcast\0220\n\tbroadcast\030"
-  "\001 \001(\0132\035.CMsgGCBannedWordListResponse\"3\n\037"
-  "CMsgGCToGCBannedWordListUpdated\022\020\n\010group"
-  "_id\030\001 \001(\r\"\?\n\027CMsgGCToGCDirtySDOCache\022\020\n\010"
-  "sdo_type\030\001 \001(\r\022\022\n\nkey_uint64\030\002 \001(\004\"G\n\037CM"
-  "sgGCToGCDirtyMultipleSDOCache\022\020\n\010sdo_typ"
-  "e\030\001 \001(\r\022\022\n\nkey_uint64\030\002 \003(\004\"\024\n\022CMsgSDONo"
-  "Memcached\"/\n\033CMsgGCToGCUpdateSQLKeyValue"
-  "\022\020\n\010key_name\030\001 \001(\t\"-\n\031CMsgGCToGCIsTruste"
-  "dServer\022\020\n\010steam_id\030\001 \001(\006\"7\n!CMsgGCToGCI"
-  "sTrustedServerResponse\022\022\n\nis_trusted\030\001 \001"
-  "(\010\"8\n!CMsgGCToGCBroadcastConsoleCommand\022"
-  "\023\n\013con_command\030\001 \001(\t\"4\n\032CMsgGCServerVers"
-  "ionUpdated\022\026\n\016server_version\030\001 \001(\r\"4\n\032CM"
-  "sgGCClientVersionUpdated\022\026\n\016client_versi"
-  "on\030\001 \001(\r\" \n\036CMsgGCToGCWebAPIAccountChang"
-  "ed\"^\n\"CMsgGCToGCRequestPassportItemGrant"
-  "\022\020\n\010steam_id\030\001 \001(\006\022\021\n\tleague_id\030\002 \001(\r\022\023\n"
-  "\013reward_flag\030\003 \001(\005\"\350\004\n\022CMsgGameServerInf"
-  "o\022\035\n\025server_public_ip_addr\030\001 \001(\007\022\036\n\026serv"
-  "er_private_ip_addr\030\002 \001(\007\022\023\n\013server_port\030"
-  "\003 \001(\r\022\026\n\016server_tv_port\030\004 \001(\r\022\022\n\nserver_"
-  "key\030\005 \001(\t\022\032\n\022server_hibernation\030\006 \001(\010\022@\n"
-  "\013server_type\030\007 \001(\0162\036.CMsgGameServerInfo."
-  "ServerType:\013UNSPECIFIED\022\025\n\rserver_region"
-  "\030\010 \001(\r\022\026\n\016server_loadavg\030\t \001(\002\022 \n\030server"
-  "_tv_broadcast_time\030\n \001(\002\022\030\n\020server_game_"
-  "time\030\013 \001(\002\022\'\n\037server_relay_connected_ste"
-  "am_id\030\014 \001(\006\022\027\n\017relay_slots_max\030\r \001(\r\022\030\n\020"
-  "relays_connected\030\016 \001(\005\022\037\n\027relay_clients_"
-  "connected\030\017 \001(\005\022$\n\034relayed_game_server_s"
-  "team_id\030\020 \001(\006\022\032\n\022parent_relay_count\030\021 \001("
-  "\r\022\026\n\016tv_secret_code\030\022 \001(\006\"2\n\nServerType\022"
-  "\017\n\013UNSPECIFIED\020\000\022\010\n\004GAME\020\001\022\t\n\005PROXY\020\002\"\205\001"
-  "\n\020CSOEconEquipSlot\022\030\n\naccount_id\030\001 \001(\rB\004"
-  "\200\246\035\001\022\026\n\010class_id\030\002 \001(\rB\004\200\246\035\001\022\025\n\007slot_id\030"
-  "\003 \001(\rB\004\200\246\035\001\022\017\n\007item_id\030\004 \001(\004\022\027\n\017item_def"
-  "inition\030\005 \001(\r\"I\n\023CMsgAdjustEquipSlot\022\020\n\010"
-  "class_id\030\001 \001(\r\022\017\n\007slot_id\030\002 \001(\r\022\017\n\007item_"
-  "id\030\003 \001(\004\"O\n\024CMsgAdjustEquipSlots\022#\n\005slot"
-  "s\030\001 \003(\0132\024.CMsgAdjustEquipSlot\022\022\n\nchange_"
-  "num\030\002 \001(\r\"\204\001\n\rCMsgOpenCrate\022\024\n\014tool_item"
-  "_id\030\001 \001(\004\022\027\n\017subject_item_id\030\002 \001(\004\022\022\n\nfo"
-  "r_rental\030\003 \001(\010\022\030\n\020points_remaining\030\004 \001(\r"
-  "\022\026\n\016volatile_limit\030\005 \001(\r\"\223\001\n\024CSOEconRent"
-  "alHistory\022\030\n\naccount_id\030\001 \001(\rB\004\200\246\035\001\022\033\n\rc"
-  "rate_item_id\030\002 \001(\004B\004\200\246\035\001\022\027\n\017crate_def_in"
-  "dex\030\003 \001(\r\022\022\n\nissue_date\030\004 \001(\r\022\027\n\017expirat"
-  "ion_date\030\005 \001(\r\"8\n\037CMsgAcknowledgeRentalE"
-  "xpiration\022\025\n\rcrate_item_id\030\001 \001(\004*\307\003\n\nEGC"
-  "BaseMsg\022\032\n\025k_EMsgGCSystemMessage\020\241\037\022\035\n\030k"
-  "_EMsgGCReplicateConVars\020\242\037\022\032\n\025k_EMsgGCCo"
-  "nVarUpdated\020\243\037\022\024\n\017k_EMsgGCInQueue\020\250\037\022\032\n\025"
-  "k_EMsgGCInviteToParty\020\225#\022\036\n\031k_EMsgGCInvi"
-  "tationCreated\020\226#\022 \n\033k_EMsgGCPartyInviteR"
-  "esponse\020\227#\022\032\n\025k_EMsgGCKickFromParty\020\230#\022\027"
-  "\n\022k_EMsgGCLeaveParty\020\231#\022\034\n\027k_EMsgGCServe"
-  "rAvailable\020\232#\022\"\n\035k_EMsgGCClientConnectTo"
-  "Server\020\233#\022\033\n\026k_EMsgGCGameServerInfo\020\234#\022\022"
-  "\n\rk_EMsgGCError\020\235#\022%\n k_EMsgGCReplay_Upl"
-  "oadedToYouTube\020\236#\022\037\n\032k_EMsgGCLANServerAv"
-  "ailable\020\237#*Y\n\027EGCBaseProtoObjectTypes\022\036\n"
-  "\031k_EProtoObjectPartyInvite\020\351\007\022\036\n\031k_EProt"
-  "oObjectLobbyInvite\020\352\007*T\n\021GC_BannedWordTy"
-  "pe\022\037\n\033GC_BANNED_WORD_DISABLE_WORD\020\000\022\036\n\032G"
-  "C_BANNED_WORD_ENABLE_WORD\020\001"
+  "(\007\022\023\n\013price_sheet\030\010 \001(\014\"\271\001\n\037CMsgVolatile"
+  "ContainerPricesheet\022\017\n\007version\030\001 \001(\r\0227\n\007"
+  "entries\030\002 \003(\0132&.CMsgVolatileContainerPri"
+  "cesheet.Entry\032L\n\005Entry\022\013\n\003key\030\001 \001(\006\022\014\n\004c"
+  "ost\030\002 \001(\r\022\r\n\005trend\030\003 \001(\021\022\013\n\003low\030\004 \001(\r\022\014\n"
+  "\004high\030\005 \001(\r\"_\n\024CMsgUpdateItemSchema\022\022\n\ni"
+  "tems_game\030\001 \001(\014\022\033\n\023item_schema_version\030\002"
+  " \001(\007\022\026\n\016items_game_url\030\004 \001(\t\"!\n\013CMsgGCEr"
+  "ror\022\022\n\nerror_text\030\001 \001(\t\"\035\n\033CMsgRequestIn"
+  "ventoryRefresh\"t\n\013CMsgUseItem\022\017\n\007item_id"
+  "\030\001 \001(\004\022\027\n\017target_steam_id\030\002 \001(\006\022\037\n\027gift_"
+  "_potential_targets\030\003 \003(\r\022\032\n\022initiator_st"
+  "eam_id\030\005 \001(\006\"d\n\033CMsgReplayUploadedToYouT"
+  "ube\022\023\n\013youtube_url\030\001 \001(\t\022\034\n\024youtube_acco"
+  "unt_name\030\002 \001(\t\022\022\n\nsession_id\030\003 \001(\004\".\n\027CM"
+  "sgConsumableExhausted\022\023\n\013item_def_id\030\001 \001"
+  "(\005\"\236\001\n CMsgItemAcknowledged__DEPRECATED\022"
+  "\022\n\naccount_id\030\001 \001(\r\022\021\n\tinventory\030\002 \001(\r\022\021"
+  "\n\tdef_index\030\003 \001(\r\022\017\n\007quality\030\004 \001(\r\022\016\n\006ra"
+  "rity\030\005 \001(\r\022\016\n\006origin\030\006 \001(\r\022\017\n\007item_id\030\007 "
+  "\001(\004\"\235\001\n\024CMsgSetItemPositions\022:\n\016item_pos"
+  "itions\030\001 \003(\0132\".CMsgSetItemPositions.Item"
+  "Position\032I\n\014ItemPosition\022\026\n\016legacy_item_"
+  "id\030\001 \001(\r\022\020\n\010position\030\002 \001(\r\022\017\n\007item_id\030\003 "
+  "\001(\004\"\270\001\n\021CMsgGCReportAbuse\022\027\n\017target_stea"
+  "m_id\030\001 \001(\006\022\023\n\013description\030\004 \001(\t\022\013\n\003gid\030\005"
+  " \001(\004\022\022\n\nabuse_type\030\002 \001(\r\022\024\n\014content_type"
+  "\030\003 \001(\r\022\035\n\025target_game_server_ip\030\006 \001(\007\022\037\n"
+  "\027target_game_server_port\030\007 \001(\r\"[\n\031CMsgGC"
+  "ReportAbuseResponse\022\027\n\017target_steam_id\030\001"
+  " \001(\006\022\016\n\006result\030\002 \001(\r\022\025\n\rerror_message\030\003 "
+  "\001(\t\"f\n\032CMsgGCNameItemNotification\022\026\n\016pla"
+  "yer_steamid\030\001 \001(\006\022\026\n\016item_def_index\030\002 \001("
+  "\r\022\030\n\020item_name_custom\030\003 \001(\t\"1\n\027CMsgGCSho"
+  "wItemsPickedUp\022\026\n\016player_steamid\030\001 \001(\006\"|"
+  "\n CMsgGCIncrementKillCountResponse\022\037\n\021ki"
+  "ller_account_id\030\001 \001(\rB\004\200\246\035\001\022\021\n\tnum_kills"
+  "\030\002 \001(\r\022\020\n\010item_def\030\003 \001(\r\022\022\n\nlevel_type\030\004"
+  " \001(\r\"\217\001\n\030CSOEconItemDropRateBonus\022\022\n\nacc"
+  "ount_id\030\001 \001(\r\022\027\n\017expiration_date\030\002 \001(\007\022\r"
+  "\n\005bonus\030\003 \001(\002\022\023\n\013bonus_count\030\004 \001(\r\022\017\n\007it"
+  "em_id\030\005 \001(\004\022\021\n\tdef_index\030\006 \001(\r\"p\n\031CSOEco"
+  "nItemLeagueViewPass\022\030\n\naccount_id\030\001 \001(\rB"
+  "\004\200\246\035\001\022\027\n\tleague_id\030\002 \001(\rB\004\200\246\035\001\022\r\n\005admin\030"
+  "\003 \001(\r\022\021\n\titemindex\030\004 \001(\r\"O\n\026CSOEconItemE"
+  "ventTicket\022\022\n\naccount_id\030\001 \001(\r\022\020\n\010event_"
+  "id\030\002 \001(\r\022\017\n\007item_id\030\003 \001(\004\"+\n\031CMsgGCStore"
+  "PurchaseCancel\022\016\n\006txn_id\030\001 \001(\004\"3\n!CMsgGC"
+  "StorePurchaseCancelResponse\022\016\n\006result\030\001 "
+  "\001(\r\"-\n\033CMsgGCStorePurchaseFinalize\022\016\n\006tx"
+  "n_id\030\001 \001(\004\"G\n#CMsgGCStorePurchaseFinaliz"
+  "eResponse\022\016\n\006result\030\001 \001(\r\022\020\n\010item_ids\030\002 "
+  "\003(\004\"I\n\033CMsgGCBannedWordListRequest\022\031\n\021ba"
+  "n_list_group_id\030\001 \001(\r\022\017\n\007word_id\030\002 \001(\r\"\034"
+  "\n\032CMsgGCRequestAnnouncements\"\202\001\n\"CMsgGCR"
+  "equestAnnouncementsResponse\022\032\n\022announcem"
+  "ent_title\030\001 \001(\t\022\024\n\014announcement\030\002 \001(\t\022\027\n"
+  "\017nextmatch_title\030\003 \001(\t\022\021\n\tnextmatch\030\004 \001("
+  "\t\"u\n\020CMsgGCBannedWord\022\017\n\007word_id\030\001 \001(\r\022B"
+  "\n\tword_type\030\002 \001(\0162\022.GC_BannedWordType:\033G"
+  "C_BANNED_WORD_DISABLE_WORD\022\014\n\004word\030\003 \001(\t"
+  "\"_\n\034CMsgGCBannedWordListResponse\022\031\n\021ban_"
+  "list_group_id\030\001 \001(\r\022$\n\tword_list\030\002 \003(\0132\021"
+  ".CMsgGCBannedWord\"U\n!CMsgGCToGCBannedWor"
+  "dListBroadcast\0220\n\tbroadcast\030\001 \001(\0132\035.CMsg"
+  "GCBannedWordListResponse\"3\n\037CMsgGCToGCBa"
+  "nnedWordListUpdated\022\020\n\010group_id\030\001 \001(\r\"\?\n"
+  "\027CMsgGCToGCDirtySDOCache\022\020\n\010sdo_type\030\001 \001"
+  "(\r\022\022\n\nkey_uint64\030\002 \001(\004\"G\n\037CMsgGCToGCDirt"
+  "yMultipleSDOCache\022\020\n\010sdo_type\030\001 \001(\r\022\022\n\nk"
+  "ey_uint64\030\002 \003(\004\"\024\n\022CMsgSDONoMemcached\"/\n"
+  "\033CMsgGCToGCUpdateSQLKeyValue\022\020\n\010key_name"
+  "\030\001 \001(\t\"-\n\031CMsgGCToGCIsTrustedServer\022\020\n\010s"
+  "team_id\030\001 \001(\006\"7\n!CMsgGCToGCIsTrustedServ"
+  "erResponse\022\022\n\nis_trusted\030\001 \001(\010\"8\n!CMsgGC"
+  "ToGCBroadcastConsoleCommand\022\023\n\013con_comma"
+  "nd\030\001 \001(\t\"4\n\032CMsgGCServerVersionUpdated\022\026"
+  "\n\016server_version\030\001 \001(\r\"4\n\032CMsgGCClientVe"
+  "rsionUpdated\022\026\n\016client_version\030\001 \001(\r\" \n\036"
+  "CMsgGCToGCWebAPIAccountChanged\"^\n\"CMsgGC"
+  "ToGCRequestPassportItemGrant\022\020\n\010steam_id"
+  "\030\001 \001(\006\022\021\n\tleague_id\030\002 \001(\r\022\023\n\013reward_flag"
+  "\030\003 \001(\005\"\350\004\n\022CMsgGameServerInfo\022\035\n\025server_"
+  "public_ip_addr\030\001 \001(\007\022\036\n\026server_private_i"
+  "p_addr\030\002 \001(\007\022\023\n\013server_port\030\003 \001(\r\022\026\n\016ser"
+  "ver_tv_port\030\004 \001(\r\022\022\n\nserver_key\030\005 \001(\t\022\032\n"
+  "\022server_hibernation\030\006 \001(\010\022@\n\013server_type"
+  "\030\007 \001(\0162\036.CMsgGameServerInfo.ServerType:\013"
+  "UNSPECIFIED\022\025\n\rserver_region\030\010 \001(\r\022\026\n\016se"
+  "rver_loadavg\030\t \001(\002\022 \n\030server_tv_broadcas"
+  "t_time\030\n \001(\002\022\030\n\020server_game_time\030\013 \001(\002\022\'"
+  "\n\037server_relay_connected_steam_id\030\014 \001(\006\022"
+  "\027\n\017relay_slots_max\030\r \001(\r\022\030\n\020relays_conne"
+  "cted\030\016 \001(\005\022\037\n\027relay_clients_connected\030\017 "
+  "\001(\005\022$\n\034relayed_game_server_steam_id\030\020 \001("
+  "\006\022\032\n\022parent_relay_count\030\021 \001(\r\022\026\n\016tv_secr"
+  "et_code\030\022 \001(\006\"2\n\nServerType\022\017\n\013UNSPECIFI"
+  "ED\020\000\022\010\n\004GAME\020\001\022\t\n\005PROXY\020\002\"\205\001\n\020CSOEconEqu"
+  "ipSlot\022\030\n\naccount_id\030\001 \001(\rB\004\200\246\035\001\022\026\n\010clas"
+  "s_id\030\002 \001(\rB\004\200\246\035\001\022\025\n\007slot_id\030\003 \001(\rB\004\200\246\035\001\022"
+  "\017\n\007item_id\030\004 \001(\004\022\027\n\017item_definition\030\005 \001("
+  "\r\"I\n\023CMsgAdjustEquipSlot\022\020\n\010class_id\030\001 \001"
+  "(\r\022\017\n\007slot_id\030\002 \001(\r\022\017\n\007item_id\030\003 \001(\004\"O\n\024"
+  "CMsgAdjustEquipSlots\022#\n\005slots\030\001 \003(\0132\024.CM"
+  "sgAdjustEquipSlot\022\022\n\nchange_num\030\002 \001(\r\"\204\001"
+  "\n\rCMsgOpenCrate\022\024\n\014tool_item_id\030\001 \001(\004\022\027\n"
+  "\017subject_item_id\030\002 \001(\004\022\022\n\nfor_rental\030\003 \001"
+  "(\010\022\030\n\020points_remaining\030\004 \001(\r\022\026\n\016volatile"
+  "_limit\030\005 \001(\r\"\223\001\n\024CSOEconRentalHistory\022\030\n"
+  "\naccount_id\030\001 \001(\rB\004\200\246\035\001\022\033\n\rcrate_item_id"
+  "\030\002 \001(\004B\004\200\246\035\001\022\027\n\017crate_def_index\030\003 \001(\r\022\022\n"
+  "\nissue_date\030\004 \001(\r\022\027\n\017expiration_date\030\005 \001"
+  "(\r\"8\n\037CMsgAcknowledgeRentalExpiration\022\025\n"
+  "\rcrate_item_id\030\001 \001(\004*\307\003\n\nEGCBaseMsg\022\032\n\025k"
+  "_EMsgGCSystemMessage\020\241\037\022\035\n\030k_EMsgGCRepli"
+  "cateConVars\020\242\037\022\032\n\025k_EMsgGCConVarUpdated\020"
+  "\243\037\022\024\n\017k_EMsgGCInQueue\020\250\037\022\032\n\025k_EMsgGCInvi"
+  "teToParty\020\225#\022\036\n\031k_EMsgGCInvitationCreate"
+  "d\020\226#\022 \n\033k_EMsgGCPartyInviteResponse\020\227#\022\032"
+  "\n\025k_EMsgGCKickFromParty\020\230#\022\027\n\022k_EMsgGCLe"
+  "aveParty\020\231#\022\034\n\027k_EMsgGCServerAvailable\020\232"
+  "#\022\"\n\035k_EMsgGCClientConnectToServer\020\233#\022\033\n"
+  "\026k_EMsgGCGameServerInfo\020\234#\022\022\n\rk_EMsgGCEr"
+  "ror\020\235#\022%\n k_EMsgGCReplay_UploadedToYouTu"
+  "be\020\236#\022\037\n\032k_EMsgGCLANServerAvailable\020\237#*Y"
+  "\n\027EGCBaseProtoObjectTypes\022\036\n\031k_EProtoObj"
+  "ectPartyInvite\020\351\007\022\036\n\031k_EProtoObjectLobby"
+  "Invite\020\352\007*T\n\021GC_BannedWordType\022\037\n\033GC_BAN"
+  "NED_WORD_DISABLE_WORD\020\000\022\036\n\032GC_BANNED_WOR"
+  "D_ENABLE_WORD\020\001"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_base_5fgcmessages_2eproto_deps[1] = {
   &::descriptor_table_steammessages_2eproto,
 };
 static ::_pbi::once_flag descriptor_table_base_5fgcmessages_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_base_5fgcmessages_2eproto = {
-    false, false, 8907, descriptor_table_protodef_base_5fgcmessages_2eproto,
+    false, false, 9095, descriptor_table_protodef_base_5fgcmessages_2eproto,
     "base_gcmessages.proto",
-    &descriptor_table_base_5fgcmessages_2eproto_once, descriptor_table_base_5fgcmessages_2eproto_deps, 1, 78,
+    &descriptor_table_base_5fgcmessages_2eproto_once, descriptor_table_base_5fgcmessages_2eproto_deps, 1, 80,
     schemas, file_default_instances, TableStruct_base_5fgcmessages_2eproto::offsets,
     file_level_metadata_base_5fgcmessages_2eproto, file_level_enum_descriptors_base_5fgcmessages_2eproto,
     file_level_service_descriptors_base_5fgcmessages_2eproto,
@@ -12875,6 +12943,552 @@ void CMsgStoreGetUserDataResponse::InternalSwap(CMsgStoreGetUserDataResponse* ot
 
 // ===================================================================
 
+class CMsgVolatileContainerPricesheet_Entry::_Internal {
+ public:
+  using HasBits = decltype(std::declval<CMsgVolatileContainerPricesheet_Entry>()._impl_._has_bits_);
+  static void set_has_key(HasBits* has_bits) {
+    (*has_bits)[0] |= 1u;
+  }
+  static void set_has_cost(HasBits* has_bits) {
+    (*has_bits)[0] |= 2u;
+  }
+  static void set_has_trend(HasBits* has_bits) {
+    (*has_bits)[0] |= 4u;
+  }
+  static void set_has_low(HasBits* has_bits) {
+    (*has_bits)[0] |= 8u;
+  }
+  static void set_has_high(HasBits* has_bits) {
+    (*has_bits)[0] |= 16u;
+  }
+};
+
+CMsgVolatileContainerPricesheet_Entry::CMsgVolatileContainerPricesheet_Entry(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:CMsgVolatileContainerPricesheet.Entry)
+}
+CMsgVolatileContainerPricesheet_Entry::CMsgVolatileContainerPricesheet_Entry(const CMsgVolatileContainerPricesheet_Entry& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  CMsgVolatileContainerPricesheet_Entry* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_._has_bits_){from._impl_._has_bits_}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.key_){}
+    , decltype(_impl_.cost_){}
+    , decltype(_impl_.trend_){}
+    , decltype(_impl_.low_){}
+    , decltype(_impl_.high_){}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::memcpy(&_impl_.key_, &from._impl_.key_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.high_) -
+    reinterpret_cast<char*>(&_impl_.key_)) + sizeof(_impl_.high_));
+  // @@protoc_insertion_point(copy_constructor:CMsgVolatileContainerPricesheet.Entry)
+}
+
+inline void CMsgVolatileContainerPricesheet_Entry::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_._has_bits_){}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.key_){uint64_t{0u}}
+    , decltype(_impl_.cost_){0u}
+    , decltype(_impl_.trend_){0}
+    , decltype(_impl_.low_){0u}
+    , decltype(_impl_.high_){0u}
+  };
+}
+
+CMsgVolatileContainerPricesheet_Entry::~CMsgVolatileContainerPricesheet_Entry() {
+  // @@protoc_insertion_point(destructor:CMsgVolatileContainerPricesheet.Entry)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void CMsgVolatileContainerPricesheet_Entry::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+}
+
+void CMsgVolatileContainerPricesheet_Entry::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void CMsgVolatileContainerPricesheet_Entry::Clear() {
+// @@protoc_insertion_point(message_clear_start:CMsgVolatileContainerPricesheet.Entry)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x0000001fu) {
+    ::memset(&_impl_.key_, 0, static_cast<size_t>(
+        reinterpret_cast<char*>(&_impl_.high_) -
+        reinterpret_cast<char*>(&_impl_.key_)) + sizeof(_impl_.high_));
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CMsgVolatileContainerPricesheet_Entry::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  _Internal::HasBits has_bits{};
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // optional fixed64 key = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 9)) {
+          _Internal::set_has_key(&has_bits);
+          _impl_.key_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<uint64_t>(ptr);
+          ptr += sizeof(uint64_t);
+        } else
+          goto handle_unusual;
+        continue;
+      // optional uint32 cost = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 16)) {
+          _Internal::set_has_cost(&has_bits);
+          _impl_.cost_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // optional sint32 trend = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 24)) {
+          _Internal::set_has_trend(&has_bits);
+          _impl_.trend_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarintZigZag32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // optional uint32 low = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 32)) {
+          _Internal::set_has_low(&has_bits);
+          _impl_.low_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // optional uint32 high = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 40)) {
+          _Internal::set_has_high(&has_bits);
+          _impl_.high_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  _impl_._has_bits_.Or(has_bits);
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* CMsgVolatileContainerPricesheet_Entry::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:CMsgVolatileContainerPricesheet.Entry)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  // optional fixed64 key = 1;
+  if (cached_has_bits & 0x00000001u) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFixed64ToArray(1, this->_internal_key(), target);
+  }
+
+  // optional uint32 cost = 2;
+  if (cached_has_bits & 0x00000002u) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(2, this->_internal_cost(), target);
+  }
+
+  // optional sint32 trend = 3;
+  if (cached_has_bits & 0x00000004u) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteSInt32ToArray(3, this->_internal_trend(), target);
+  }
+
+  // optional uint32 low = 4;
+  if (cached_has_bits & 0x00000008u) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(4, this->_internal_low(), target);
+  }
+
+  // optional uint32 high = 5;
+  if (cached_has_bits & 0x00000010u) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(5, this->_internal_high(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:CMsgVolatileContainerPricesheet.Entry)
+  return target;
+}
+
+size_t CMsgVolatileContainerPricesheet_Entry::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:CMsgVolatileContainerPricesheet.Entry)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x0000001fu) {
+    // optional fixed64 key = 1;
+    if (cached_has_bits & 0x00000001u) {
+      total_size += 1 + 8;
+    }
+
+    // optional uint32 cost = 2;
+    if (cached_has_bits & 0x00000002u) {
+      total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_cost());
+    }
+
+    // optional sint32 trend = 3;
+    if (cached_has_bits & 0x00000004u) {
+      total_size += ::_pbi::WireFormatLite::SInt32SizePlusOne(this->_internal_trend());
+    }
+
+    // optional uint32 low = 4;
+    if (cached_has_bits & 0x00000008u) {
+      total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_low());
+    }
+
+    // optional uint32 high = 5;
+    if (cached_has_bits & 0x00000010u) {
+      total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_high());
+    }
+
+  }
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData CMsgVolatileContainerPricesheet_Entry::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    CMsgVolatileContainerPricesheet_Entry::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CMsgVolatileContainerPricesheet_Entry::GetClassData() const { return &_class_data_; }
+
+
+void CMsgVolatileContainerPricesheet_Entry::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<CMsgVolatileContainerPricesheet_Entry*>(&to_msg);
+  auto& from = static_cast<const CMsgVolatileContainerPricesheet_Entry&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:CMsgVolatileContainerPricesheet.Entry)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (cached_has_bits & 0x0000001fu) {
+    if (cached_has_bits & 0x00000001u) {
+      _this->_impl_.key_ = from._impl_.key_;
+    }
+    if (cached_has_bits & 0x00000002u) {
+      _this->_impl_.cost_ = from._impl_.cost_;
+    }
+    if (cached_has_bits & 0x00000004u) {
+      _this->_impl_.trend_ = from._impl_.trend_;
+    }
+    if (cached_has_bits & 0x00000008u) {
+      _this->_impl_.low_ = from._impl_.low_;
+    }
+    if (cached_has_bits & 0x00000010u) {
+      _this->_impl_.high_ = from._impl_.high_;
+    }
+    _this->_impl_._has_bits_[0] |= cached_has_bits;
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void CMsgVolatileContainerPricesheet_Entry::CopyFrom(const CMsgVolatileContainerPricesheet_Entry& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:CMsgVolatileContainerPricesheet.Entry)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CMsgVolatileContainerPricesheet_Entry::IsInitialized() const {
+  return true;
+}
+
+void CMsgVolatileContainerPricesheet_Entry::InternalSwap(CMsgVolatileContainerPricesheet_Entry* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(CMsgVolatileContainerPricesheet_Entry, _impl_.high_)
+      + sizeof(CMsgVolatileContainerPricesheet_Entry::_impl_.high_)
+      - PROTOBUF_FIELD_OFFSET(CMsgVolatileContainerPricesheet_Entry, _impl_.key_)>(
+          reinterpret_cast<char*>(&_impl_.key_),
+          reinterpret_cast<char*>(&other->_impl_.key_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CMsgVolatileContainerPricesheet_Entry::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
+      file_level_metadata_base_5fgcmessages_2eproto[32]);
+}
+
+// ===================================================================
+
+class CMsgVolatileContainerPricesheet::_Internal {
+ public:
+  using HasBits = decltype(std::declval<CMsgVolatileContainerPricesheet>()._impl_._has_bits_);
+  static void set_has_version(HasBits* has_bits) {
+    (*has_bits)[0] |= 1u;
+  }
+};
+
+CMsgVolatileContainerPricesheet::CMsgVolatileContainerPricesheet(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:CMsgVolatileContainerPricesheet)
+}
+CMsgVolatileContainerPricesheet::CMsgVolatileContainerPricesheet(const CMsgVolatileContainerPricesheet& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  CMsgVolatileContainerPricesheet* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_._has_bits_){from._impl_._has_bits_}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.entries_){from._impl_.entries_}
+    , decltype(_impl_.version_){}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _this->_impl_.version_ = from._impl_.version_;
+  // @@protoc_insertion_point(copy_constructor:CMsgVolatileContainerPricesheet)
+}
+
+inline void CMsgVolatileContainerPricesheet::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_._has_bits_){}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.entries_){arena}
+    , decltype(_impl_.version_){0u}
+  };
+}
+
+CMsgVolatileContainerPricesheet::~CMsgVolatileContainerPricesheet() {
+  // @@protoc_insertion_point(destructor:CMsgVolatileContainerPricesheet)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void CMsgVolatileContainerPricesheet::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.entries_.~RepeatedPtrField();
+}
+
+void CMsgVolatileContainerPricesheet::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void CMsgVolatileContainerPricesheet::Clear() {
+// @@protoc_insertion_point(message_clear_start:CMsgVolatileContainerPricesheet)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.entries_.Clear();
+  _impl_.version_ = 0u;
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CMsgVolatileContainerPricesheet::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  _Internal::HasBits has_bits{};
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // optional uint32 version = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          _Internal::set_has_version(&has_bits);
+          _impl_.version_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // repeated .CMsgVolatileContainerPricesheet.Entry entries = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          ptr -= 1;
+          do {
+            ptr += 1;
+            ptr = ctx->ParseMessage(_internal_add_entries(), ptr);
+            CHK_(ptr);
+            if (!ctx->DataAvailable(ptr)) break;
+          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<18>(ptr));
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  _impl_._has_bits_.Or(has_bits);
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* CMsgVolatileContainerPricesheet::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:CMsgVolatileContainerPricesheet)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  // optional uint32 version = 1;
+  if (cached_has_bits & 0x00000001u) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(1, this->_internal_version(), target);
+  }
+
+  // repeated .CMsgVolatileContainerPricesheet.Entry entries = 2;
+  for (unsigned i = 0,
+      n = static_cast<unsigned>(this->_internal_entries_size()); i < n; i++) {
+    const auto& repfield = this->_internal_entries(i);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+        InternalWriteMessage(2, repfield, repfield.GetCachedSize(), target, stream);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:CMsgVolatileContainerPricesheet)
+  return target;
+}
+
+size_t CMsgVolatileContainerPricesheet::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:CMsgVolatileContainerPricesheet)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // repeated .CMsgVolatileContainerPricesheet.Entry entries = 2;
+  total_size += 1UL * this->_internal_entries_size();
+  for (const auto& msg : this->_impl_.entries_) {
+    total_size +=
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
+  }
+
+  // optional uint32 version = 1;
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000001u) {
+    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_version());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData CMsgVolatileContainerPricesheet::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    CMsgVolatileContainerPricesheet::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CMsgVolatileContainerPricesheet::GetClassData() const { return &_class_data_; }
+
+
+void CMsgVolatileContainerPricesheet::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<CMsgVolatileContainerPricesheet*>(&to_msg);
+  auto& from = static_cast<const CMsgVolatileContainerPricesheet&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:CMsgVolatileContainerPricesheet)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  _this->_impl_.entries_.MergeFrom(from._impl_.entries_);
+  if (from._internal_has_version()) {
+    _this->_internal_set_version(from._internal_version());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void CMsgVolatileContainerPricesheet::CopyFrom(const CMsgVolatileContainerPricesheet& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:CMsgVolatileContainerPricesheet)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CMsgVolatileContainerPricesheet::IsInitialized() const {
+  return true;
+}
+
+void CMsgVolatileContainerPricesheet::InternalSwap(CMsgVolatileContainerPricesheet* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  _impl_.entries_.InternalSwap(&other->_impl_.entries_);
+  swap(_impl_.version_, other->_impl_.version_);
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CMsgVolatileContainerPricesheet::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
+      file_level_metadata_base_5fgcmessages_2eproto[33]);
+}
+
+// ===================================================================
+
 class CMsgUpdateItemSchema::_Internal {
  public:
   using HasBits = decltype(std::declval<CMsgUpdateItemSchema>()._impl_._has_bits_);
@@ -13179,7 +13793,7 @@ void CMsgUpdateItemSchema::InternalSwap(CMsgUpdateItemSchema* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgUpdateItemSchema::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[32]);
+      file_level_metadata_base_5fgcmessages_2eproto[34]);
 }
 
 // ===================================================================
@@ -13399,7 +14013,7 @@ void CMsgGCError::InternalSwap(CMsgGCError* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCError::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[33]);
+      file_level_metadata_base_5fgcmessages_2eproto[35]);
 }
 
 // ===================================================================
@@ -13439,7 +14053,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CMsgRequestInventoryRefresh::G
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgRequestInventoryRefresh::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[34]);
+      file_level_metadata_base_5fgcmessages_2eproto[36]);
 }
 
 // ===================================================================
@@ -13741,7 +14355,7 @@ void CMsgUseItem::InternalSwap(CMsgUseItem* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgUseItem::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[35]);
+      file_level_metadata_base_5fgcmessages_2eproto[37]);
 }
 
 // ===================================================================
@@ -14057,7 +14671,7 @@ void CMsgReplayUploadedToYouTube::InternalSwap(CMsgReplayUploadedToYouTube* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgReplayUploadedToYouTube::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[36]);
+      file_level_metadata_base_5fgcmessages_2eproto[38]);
 }
 
 // ===================================================================
@@ -14248,7 +14862,7 @@ void CMsgConsumableExhausted::InternalSwap(CMsgConsumableExhausted* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgConsumableExhausted::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[37]);
+      file_level_metadata_base_5fgcmessages_2eproto[39]);
 }
 
 // ===================================================================
@@ -14625,7 +15239,7 @@ void CMsgItemAcknowledged__DEPRECATED::InternalSwap(CMsgItemAcknowledged__DEPREC
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgItemAcknowledged__DEPRECATED::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[38]);
+      file_level_metadata_base_5fgcmessages_2eproto[40]);
 }
 
 // ===================================================================
@@ -14890,7 +15504,7 @@ void CMsgSetItemPositions_ItemPosition::InternalSwap(CMsgSetItemPositions_ItemPo
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgSetItemPositions_ItemPosition::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[39]);
+      file_level_metadata_base_5fgcmessages_2eproto[41]);
 }
 
 // ===================================================================
@@ -15075,7 +15689,7 @@ void CMsgSetItemPositions::InternalSwap(CMsgSetItemPositions* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgSetItemPositions::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[40]);
+      file_level_metadata_base_5fgcmessages_2eproto[42]);
 }
 
 // ===================================================================
@@ -15483,7 +16097,7 @@ void CMsgGCReportAbuse::InternalSwap(CMsgGCReportAbuse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCReportAbuse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[41]);
+      file_level_metadata_base_5fgcmessages_2eproto[43]);
 }
 
 // ===================================================================
@@ -15779,7 +16393,7 @@ void CMsgGCReportAbuseResponse::InternalSwap(CMsgGCReportAbuseResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCReportAbuseResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[42]);
+      file_level_metadata_base_5fgcmessages_2eproto[44]);
 }
 
 // ===================================================================
@@ -16075,7 +16689,7 @@ void CMsgGCNameItemNotification::InternalSwap(CMsgGCNameItemNotification* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCNameItemNotification::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[43]);
+      file_level_metadata_base_5fgcmessages_2eproto[45]);
 }
 
 // ===================================================================
@@ -16266,7 +16880,7 @@ void CMsgGCShowItemsPickedUp::InternalSwap(CMsgGCShowItemsPickedUp* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCShowItemsPickedUp::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[44]);
+      file_level_metadata_base_5fgcmessages_2eproto[46]);
 }
 
 // ===================================================================
@@ -16559,7 +17173,7 @@ void CMsgGCIncrementKillCountResponse::InternalSwap(CMsgGCIncrementKillCountResp
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCIncrementKillCountResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[45]);
+      file_level_metadata_base_5fgcmessages_2eproto[47]);
 }
 
 // ===================================================================
@@ -16908,7 +17522,7 @@ void CSOEconItemDropRateBonus::InternalSwap(CSOEconItemDropRateBonus* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CSOEconItemDropRateBonus::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[46]);
+      file_level_metadata_base_5fgcmessages_2eproto[48]);
 }
 
 // ===================================================================
@@ -17201,7 +17815,7 @@ void CSOEconItemLeagueViewPass::InternalSwap(CSOEconItemLeagueViewPass* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CSOEconItemLeagueViewPass::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[47]);
+      file_level_metadata_base_5fgcmessages_2eproto[49]);
 }
 
 // ===================================================================
@@ -17466,7 +18080,7 @@ void CSOEconItemEventTicket::InternalSwap(CSOEconItemEventTicket* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CSOEconItemEventTicket::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[48]);
+      file_level_metadata_base_5fgcmessages_2eproto[50]);
 }
 
 // ===================================================================
@@ -17657,7 +18271,7 @@ void CMsgGCStorePurchaseCancel::InternalSwap(CMsgGCStorePurchaseCancel* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCStorePurchaseCancel::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[49]);
+      file_level_metadata_base_5fgcmessages_2eproto[51]);
 }
 
 // ===================================================================
@@ -17848,7 +18462,7 @@ void CMsgGCStorePurchaseCancelResponse::InternalSwap(CMsgGCStorePurchaseCancelRe
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCStorePurchaseCancelResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[50]);
+      file_level_metadata_base_5fgcmessages_2eproto[52]);
 }
 
 // ===================================================================
@@ -18039,7 +18653,7 @@ void CMsgGCStorePurchaseFinalize::InternalSwap(CMsgGCStorePurchaseFinalize* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCStorePurchaseFinalize::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[51]);
+      file_level_metadata_base_5fgcmessages_2eproto[53]);
 }
 
 // ===================================================================
@@ -18267,7 +18881,7 @@ void CMsgGCStorePurchaseFinalizeResponse::InternalSwap(CMsgGCStorePurchaseFinali
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCStorePurchaseFinalizeResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[52]);
+      file_level_metadata_base_5fgcmessages_2eproto[54]);
 }
 
 // ===================================================================
@@ -18504,7 +19118,7 @@ void CMsgGCBannedWordListRequest::InternalSwap(CMsgGCBannedWordListRequest* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCBannedWordListRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[53]);
+      file_level_metadata_base_5fgcmessages_2eproto[55]);
 }
 
 // ===================================================================
@@ -18544,7 +19158,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CMsgGCRequestAnnouncements::Ge
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCRequestAnnouncements::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[54]);
+      file_level_metadata_base_5fgcmessages_2eproto[56]);
 }
 
 // ===================================================================
@@ -18942,7 +19556,7 @@ void CMsgGCRequestAnnouncementsResponse::InternalSwap(CMsgGCRequestAnnouncements
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCRequestAnnouncementsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[55]);
+      file_level_metadata_base_5fgcmessages_2eproto[57]);
 }
 
 // ===================================================================
@@ -19244,7 +19858,7 @@ void CMsgGCBannedWord::InternalSwap(CMsgGCBannedWord* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCBannedWord::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[56]);
+      file_level_metadata_base_5fgcmessages_2eproto[58]);
 }
 
 // ===================================================================
@@ -19469,7 +20083,7 @@ void CMsgGCBannedWordListResponse::InternalSwap(CMsgGCBannedWordListResponse* ot
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCBannedWordListResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[57]);
+      file_level_metadata_base_5fgcmessages_2eproto[59]);
 }
 
 // ===================================================================
@@ -19675,7 +20289,7 @@ void CMsgGCToGCBannedWordListBroadcast::InternalSwap(CMsgGCToGCBannedWordListBro
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCBannedWordListBroadcast::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[58]);
+      file_level_metadata_base_5fgcmessages_2eproto[60]);
 }
 
 // ===================================================================
@@ -19866,7 +20480,7 @@ void CMsgGCToGCBannedWordListUpdated::InternalSwap(CMsgGCToGCBannedWordListUpdat
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCBannedWordListUpdated::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[59]);
+      file_level_metadata_base_5fgcmessages_2eproto[61]);
 }
 
 // ===================================================================
@@ -20103,7 +20717,7 @@ void CMsgGCToGCDirtySDOCache::InternalSwap(CMsgGCToGCDirtySDOCache* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCDirtySDOCache::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[60]);
+      file_level_metadata_base_5fgcmessages_2eproto[62]);
 }
 
 // ===================================================================
@@ -20331,7 +20945,7 @@ void CMsgGCToGCDirtyMultipleSDOCache::InternalSwap(CMsgGCToGCDirtyMultipleSDOCac
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCDirtyMultipleSDOCache::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[61]);
+      file_level_metadata_base_5fgcmessages_2eproto[63]);
 }
 
 // ===================================================================
@@ -20371,7 +20985,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CMsgSDONoMemcached::GetClassDa
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgSDONoMemcached::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[62]);
+      file_level_metadata_base_5fgcmessages_2eproto[64]);
 }
 
 // ===================================================================
@@ -20591,7 +21205,7 @@ void CMsgGCToGCUpdateSQLKeyValue::InternalSwap(CMsgGCToGCUpdateSQLKeyValue* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCUpdateSQLKeyValue::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[63]);
+      file_level_metadata_base_5fgcmessages_2eproto[65]);
 }
 
 // ===================================================================
@@ -20782,7 +21396,7 @@ void CMsgGCToGCIsTrustedServer::InternalSwap(CMsgGCToGCIsTrustedServer* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCIsTrustedServer::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[64]);
+      file_level_metadata_base_5fgcmessages_2eproto[66]);
 }
 
 // ===================================================================
@@ -20973,7 +21587,7 @@ void CMsgGCToGCIsTrustedServerResponse::InternalSwap(CMsgGCToGCIsTrustedServerRe
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCIsTrustedServerResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[65]);
+      file_level_metadata_base_5fgcmessages_2eproto[67]);
 }
 
 // ===================================================================
@@ -21193,7 +21807,7 @@ void CMsgGCToGCBroadcastConsoleCommand::InternalSwap(CMsgGCToGCBroadcastConsoleC
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCBroadcastConsoleCommand::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[66]);
+      file_level_metadata_base_5fgcmessages_2eproto[68]);
 }
 
 // ===================================================================
@@ -21384,7 +21998,7 @@ void CMsgGCServerVersionUpdated::InternalSwap(CMsgGCServerVersionUpdated* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCServerVersionUpdated::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[67]);
+      file_level_metadata_base_5fgcmessages_2eproto[69]);
 }
 
 // ===================================================================
@@ -21575,7 +22189,7 @@ void CMsgGCClientVersionUpdated::InternalSwap(CMsgGCClientVersionUpdated* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCClientVersionUpdated::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[68]);
+      file_level_metadata_base_5fgcmessages_2eproto[70]);
 }
 
 // ===================================================================
@@ -21615,7 +22229,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*CMsgGCToGCWebAPIAccountChanged
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCWebAPIAccountChanged::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[69]);
+      file_level_metadata_base_5fgcmessages_2eproto[71]);
 }
 
 // ===================================================================
@@ -21880,7 +22494,7 @@ void CMsgGCToGCRequestPassportItemGrant::InternalSwap(CMsgGCToGCRequestPassportI
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGCToGCRequestPassportItemGrant::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[70]);
+      file_level_metadata_base_5fgcmessages_2eproto[72]);
 }
 
 // ===================================================================
@@ -22624,7 +23238,7 @@ void CMsgGameServerInfo::InternalSwap(CMsgGameServerInfo* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgGameServerInfo::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[71]);
+      file_level_metadata_base_5fgcmessages_2eproto[73]);
 }
 
 // ===================================================================
@@ -22945,7 +23559,7 @@ void CSOEconEquipSlot::InternalSwap(CSOEconEquipSlot* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CSOEconEquipSlot::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[72]);
+      file_level_metadata_base_5fgcmessages_2eproto[74]);
 }
 
 // ===================================================================
@@ -23210,7 +23824,7 @@ void CMsgAdjustEquipSlot::InternalSwap(CMsgAdjustEquipSlot* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgAdjustEquipSlot::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[73]);
+      file_level_metadata_base_5fgcmessages_2eproto[75]);
 }
 
 // ===================================================================
@@ -23435,7 +24049,7 @@ void CMsgAdjustEquipSlots::InternalSwap(CMsgAdjustEquipSlots* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgAdjustEquipSlots::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[74]);
+      file_level_metadata_base_5fgcmessages_2eproto[76]);
 }
 
 // ===================================================================
@@ -23756,7 +24370,7 @@ void CMsgOpenCrate::InternalSwap(CMsgOpenCrate* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgOpenCrate::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[75]);
+      file_level_metadata_base_5fgcmessages_2eproto[77]);
 }
 
 // ===================================================================
@@ -24077,7 +24691,7 @@ void CSOEconRentalHistory::InternalSwap(CSOEconRentalHistory* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CSOEconRentalHistory::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[76]);
+      file_level_metadata_base_5fgcmessages_2eproto[78]);
 }
 
 // ===================================================================
@@ -24268,7 +24882,7 @@ void CMsgAcknowledgeRentalExpiration::InternalSwap(CMsgAcknowledgeRentalExpirati
 ::PROTOBUF_NAMESPACE_ID::Metadata CMsgAcknowledgeRentalExpiration::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_base_5fgcmessages_2eproto_getter, &descriptor_table_base_5fgcmessages_2eproto_once,
-      file_level_metadata_base_5fgcmessages_2eproto[77]);
+      file_level_metadata_base_5fgcmessages_2eproto[79]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -24400,6 +25014,14 @@ Arena::CreateMaybeMessage< ::CMsgStoreGetUserData >(Arena* arena) {
 template<> PROTOBUF_NOINLINE ::CMsgStoreGetUserDataResponse*
 Arena::CreateMaybeMessage< ::CMsgStoreGetUserDataResponse >(Arena* arena) {
   return Arena::CreateMessageInternal< ::CMsgStoreGetUserDataResponse >(arena);
+}
+template<> PROTOBUF_NOINLINE ::CMsgVolatileContainerPricesheet_Entry*
+Arena::CreateMaybeMessage< ::CMsgVolatileContainerPricesheet_Entry >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::CMsgVolatileContainerPricesheet_Entry >(arena);
+}
+template<> PROTOBUF_NOINLINE ::CMsgVolatileContainerPricesheet*
+Arena::CreateMaybeMessage< ::CMsgVolatileContainerPricesheet >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::CMsgVolatileContainerPricesheet >(arena);
 }
 template<> PROTOBUF_NOINLINE ::CMsgUpdateItemSchema*
 Arena::CreateMaybeMessage< ::CMsgUpdateItemSchema >(Arena* arena) {
