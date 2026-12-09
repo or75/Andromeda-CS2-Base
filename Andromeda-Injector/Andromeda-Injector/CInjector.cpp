@@ -149,6 +149,8 @@ auto CInjector::InjectManualMap( const char* szProcessName ) -> bool
 		CloseHandle( hFile );
 	}
 
+	Sleep( 5000 );
+
 	DllLoaderData_t LoaderData = { 0 };
 
 	// Loader Data

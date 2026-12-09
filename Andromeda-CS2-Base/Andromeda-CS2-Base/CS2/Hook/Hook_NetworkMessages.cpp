@@ -14,7 +14,8 @@ auto Hook_CNetworkMessages_Serialize( CNetworkMessages* pCNetworkMessages , void
 	{
 		const auto& MessageName = pNetProtoMessage->GetDescriptor()->name();
 
-		DEV_LOG( "Hook_CNetworkMessages_Serialize: %s\n" , MessageName.c_str() );
+		if ( MessageName != "CNETMsg_Tick" && MessageName != "CSVCMsg_PacketEntities" && MessageName != "CCLCMsg_Move" )
+			DEV_LOG( "Hook_CNetworkMessages_Serialize: %s\n" , MessageName.c_str() );
 
 		if ( MessageName == "CMsgSosStartSoundEvent" )
 		{
