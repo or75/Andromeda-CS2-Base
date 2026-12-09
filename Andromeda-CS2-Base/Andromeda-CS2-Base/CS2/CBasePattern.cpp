@@ -13,6 +13,9 @@ CBasePattern::CBasePattern( const char* szPatternName , const char* szPattern , 
 
 auto CBasePattern::Search( bool SkipError ) -> bool
 {
+	if ( pFunction )
+		return true;
+
 	if ( m_Type != eBasePatternSearchType::SEARCH_TYPE_PROC )
 	{
 		pFunction = FindPattern( Dll , Pattern , dwOffset );
@@ -32,6 +35,8 @@ auto CBasePattern::Search( bool SkipError ) -> bool
 		pFunction = GetCallAddress( reinterpret_cast<intptr_t>( pFunction ) );
 	else if ( m_Type == eBasePatternSearchType::SEARCH_TYPE_PTR2 )
 		pFunction = GetPtrAddress<PVOID>( (intptr_t)pFunction );
+	else if ( m_Type == eBasePatternSearchType::SEARCH_TYPE_PTR3 )
+		pFunction = GetPtrAddress3<PVOID>( (intptr_t)pFunction );
 	else if ( m_Type == eBasePatternSearchType::SEARCH_TYPE_PROC )
 		pFunction = GetProcAddress( GetModuleHandleA( Dll ) , Pattern );
 

@@ -1,4 +1,4 @@
-#include "Hook_ParseMessage.hpp"
+#include "Hook_NetworkMessages.hpp"
 
 #include <CS2/SDK/SDK.hpp>
 #include <CS2/SDK/Interface/CSoundOpSystem.hpp>
@@ -14,8 +14,8 @@ auto Hook_CNetworkMessages_Serialize( CNetworkMessages* pCNetworkMessages , void
 	{
 		const auto& MessageName = pNetProtoMessage->GetDescriptor()->name();
 
-		if ( MessageName != "CNETMsg_Tick" && MessageName != "CSVCMsg_PacketEntities" && MessageName != "CCLCMsg_Move" )
-			DEV_LOG( "Hook_CNetworkMessages_Serialize: %s\n" , MessageName.c_str() );
+		//if ( MessageName != "CNETMsg_Tick" && MessageName != "CSVCMsg_PacketEntities" && MessageName != "CCLCMsg_Move" )
+		//	DEV_LOG( "Hook_CNetworkMessages_Serialize: %s\n" , MessageName.c_str() );
 
 		if ( MessageName == "CMsgSosStartSoundEvent" )
 		{

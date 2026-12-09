@@ -453,7 +453,7 @@
     <ClCompile Include="Andromeda-CS2-Base\CS2\Hook\Hook_OnClientOutput.cpp">
       <Filter>Andromeda-CS2-Base\CS2\Hook</Filter>
     </ClCompile>
-    <ClCompile Include="Andromeda-CS2-Base\CS2\Hook\Hook_ParseMessage.cpp">
+    <ClCompile Include="Andromeda-CS2-Base\CS2\Hook\Hook_NetworkMessages.cpp">
       <Filter>Andromeda-CS2-Base\CS2\Hook</Filter>
     </ClCompile>
     <ClCompile Include="Andromeda-CS2-Base\CS2\Hook\Hook_Present.cpp">
@@ -1163,7 +1163,7 @@
     <ClInclude Include="Andromeda-CS2-Base\CS2\Hook\Hook_OnClientOutput.hpp">
       <Filter>Andromeda-CS2-Base\CS2\Hook</Filter>
     </ClInclude>
-    <ClInclude Include="Andromeda-CS2-Base\CS2\Hook\Hook_ParseMessage.hpp">
+    <ClInclude Include="Andromeda-CS2-Base\CS2\Hook\Hook_NetworkMessages.hpp">
       <Filter>Andromeda-CS2-Base\CS2\Hook</Filter>
     </ClInclude>
     <ClInclude Include="Andromeda-CS2-Base\CS2\Hook\Hook_Present.hpp">

@@ -1,5 +1,6 @@
 #include "CAndromedaClient.hpp"
 
+#include <CS2/CBasePattern.hpp>
 #include <CS2/SDK/SDK.hpp>
 
 #include <CS2/SDK/Interface/IEngineToClient.hpp>

@@ -33,6 +33,16 @@ inline auto GetPtrAddress( intptr_t Address ) -> T
 	return (T)( IntData + PtrData );
 }
 
+// Example: mov eax, dword ptr ds:[0x00007FF92698E450]
+template<typename T = intptr_t>
+inline auto GetPtrAddress3( intptr_t Address ) -> T
+{
+	auto IntData = *(int32_t*)( Address + 2 );
+	auto PtrData = Address + 6;
+
+	return (T)( IntData + PtrData );
+}
+
 // Call,Jmp
 inline auto GetCallAddress( intptr_t Address ) -> PVOID
 {

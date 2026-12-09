@@ -8,6 +8,7 @@ enum eBasePatternSearchType : int32_t
 	SEARCH_TYPE_PTR ,
 	SEARCH_TYPE_CALL ,
 	SEARCH_TYPE_PTR2 ,
+	SEARCH_TYPE_PTR3 ,
 	SEARCH_TYPE_PROC
 };
 

@@ -19,7 +19,7 @@
 #include <CS2/Hook/Hook_GetMatricesForView.hpp>
 #include <CS2/Hook/Hook_CreateMove.hpp>
 #include <CS2/Hook/Hook_OnClientOutput.hpp>
-#include <CS2/Hook/Hook_ParseMessage.hpp>
+#include <CS2/Hook/Hook_NetworkMessages.hpp>
 #include <CS2/Hook/Hook_IsRelativeMouseMode.hpp>
 #include <CS2/Hook/Hook_AntiTamper.hpp>
 #include <CS2/Hook/Hook_IsLoadoutAllowed.hpp>

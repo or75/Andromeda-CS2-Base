@@ -148,7 +148,7 @@
     <ClCompile Include="Andromeda-CS2-Base\CS2\Hook\Hook_OnAddEntity.cpp" />
     <ClCompile Include="Andromeda-CS2-Base\CS2\Hook\Hook_OnClientOutput.cpp" />
     <ClCompile Include="Andromeda-CS2-Base\CS2\Hook\Hook_OnRemoveEntity.cpp" />
-    <ClCompile Include="Andromeda-CS2-Base\CS2\Hook\Hook_ParseMessage.cpp" />
+    <ClCompile Include="Andromeda-CS2-Base\CS2\Hook\Hook_NetworkMessages.cpp" />
     <ClCompile Include="Andromeda-CS2-Base\CS2\Hook\Hook_Present.cpp" />
     <ClCompile Include="Andromeda-CS2-Base\CS2\Hook\Hook_ResizeBuffers.cpp" />
     <ClCompile Include="Andromeda-CS2-Base\CS2\Hook\Hook_SOCacheSubscribed.cpp" />
@@ -365,7 +365,7 @@
     <ClInclude Include="Andromeda-CS2-Base\CS2\Hook\Hook_OnAddEntity.hpp" />
     <ClInclude Include="Andromeda-CS2-Base\CS2\Hook\Hook_OnClientOutput.hpp" />
     <ClInclude Include="Andromeda-CS2-Base\CS2\Hook\Hook_OnRemoveEntity.hpp" />
-    <ClInclude Include="Andromeda-CS2-Base\CS2\Hook\Hook_ParseMessage.hpp" />
+    <ClInclude Include="Andromeda-CS2-Base\CS2\Hook\Hook_NetworkMessages.hpp" />
     <ClInclude Include="Andromeda-CS2-Base\CS2\Hook\Hook_Present.hpp" />
     <ClInclude Include="Andromeda-CS2-Base\CS2\Hook\Hook_ResizeBuffers.hpp" />
     <ClInclude Include="Andromeda-CS2-Base\CS2\Hook\Hook_SOCacheSubscribed.hpp" />
