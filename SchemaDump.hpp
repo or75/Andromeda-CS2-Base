@@ -12787,6 +12787,7 @@ class CNmAimCSNode::CDefinition : public CNmPassthroughNode::CDefinition // serv
 	float32 m_flHandIKBlendInTimeSeconds; // 0x0028
 	float32 m_flActionBlendTimeSeconds; // 0x002C
 	float32 m_flPlantingBlendTimeSeconds; // 0x0030
+	float32 m_flTransitionBlendTimeSeconds; // 0x0034
 };
 class C_OP_OscillateScalarSimple : public CParticleFunctionOperator // particles
 {
@@ -13110,6 +13111,7 @@ class EventModInitialized_t // engine2
 class EventClientPollNetworking_t // engine2
 {
 	int32 m_nTickCount; // 0x0000
+	int32 m_nTotalTicks; // 0x0004
 };
 class InfoForResourceTypeCRenderMesh // resourcesystem
 {
@@ -18361,7 +18363,7 @@ class CChicken : public CDynamicProp // server
 	GameTime_t m_flActiveFollowStartTime; // 0x32A4
 	CountdownTimer m_followMinuteTimer; // 0x32A8
 	CountdownTimer m_BlockDirectionTimer; // 0x32C8
-	bool m_bSpawnDyingParticles; // 0x32E3
+	bool m_bSpawnDyingParticles; // 0x32E2
 };
 class CPhysicsPropRespawnable : public CPhysicsProp // server
 {
@@ -21937,6 +21939,7 @@ class CMapInfo : public CPointEntity // server
 	float32 m_flEnvPuddleRippleDirection; // 0x04CC
 	float32 m_flEnvWetnessCoverage; // 0x04D0
 	float32 m_flEnvWetnessDryingAmount; // 0x04D4
+	bool m_bFrostEnabled; // 0x04D8
 };
 class CGradientFog : public CBaseEntity // server
 {
@@ -22804,16 +22807,16 @@ class C_VoteController : public C_BaseEntity // client
 };
 class C_C4 : public C_CSWeaponBase // client
 {
-	ParticleIndex_t m_activeLightParticleIndex; // 0x1F20
-	C4LightEffect_t m_eActiveLightEffect; // 0x1F24
-	bool m_bStartedArming; // 0x1F28
-	GameTime_t m_fArmedTime; // 0x1F2C
-	bool m_bBombPlacedAnimation; // 0x1F30
-	bool m_bIsPlantingViaUse; // 0x1F31
-	EntitySpottedState_t m_entitySpottedState; // 0x1F38
-	int32 m_nSpotRules; // 0x1F50
-	bool[7] m_bPlayedArmingBeeps; // 0x1F54
-	bool m_bBombPlanted; // 0x1F5B
+	ParticleIndex_t m_activeLightParticleIndex; // 0x1F60
+	C4LightEffect_t m_eActiveLightEffect; // 0x1F64
+	bool m_bStartedArming; // 0x1F68
+	GameTime_t m_fArmedTime; // 0x1F6C
+	bool m_bBombPlacedAnimation; // 0x1F70
+	bool m_bIsPlantingViaUse; // 0x1F71
+	EntitySpottedState_t m_entitySpottedState; // 0x1F78
+	int32 m_nSpotRules; // 0x1F90
+	bool[7] m_bPlayedArmingBeeps; // 0x1F94
+	bool m_bBombPlanted; // 0x1F9B
 };
 class C_CSPlayerPawnBase : public C_BasePlayerPawn // client
 {
@@ -23473,63 +23476,63 @@ class C_AttributeContainer : public CAttributeManager // client
 };
 class C_CSWeaponBase : public C_BasePlayerWeapon // client
 {
-	WeaponGameplayAnimState m_iWeaponGameplayAnimState; // 0x19A8
-	GameTime_t m_flWeaponGameplayAnimStateTimestamp; // 0x19AC
-	GameTime_t m_flInspectCancelCompleteTime; // 0x19B0
-	bool m_bInspectPending; // 0x19B4
-	bool m_bInspectShouldLoop; // 0x19B5
-	int32 m_nLastEmptySoundCmdNum; // 0x19E0
-	bool m_bFireOnEmpty; // 0x19E4
-	CEntityIOOutput m_OnPlayerPickup; // 0x19E8
-	CSWeaponMode m_weaponMode; // 0x1A00
-	float32 m_flTurningInaccuracyDelta; // 0x1A04
-	Vector m_vecTurningInaccuracyEyeDirLast; // 0x1A08
-	float32 m_flTurningInaccuracy; // 0x1A14
-	float32 m_fAccuracyPenalty; // 0x1A18
-	GameTime_t m_flLastAccuracyUpdateTime; // 0x1A1C
-	float32 m_fAccuracySmoothedForZoom; // 0x1A20
-	int32 m_iRecoilIndex; // 0x1A24
-	float32 m_flRecoilIndex; // 0x1A28
-	bool m_bBurstMode; // 0x1A2C
-	GameTime_t m_flLastBurstModeChangeTime; // 0x1A30
-	GameTick_t m_nPostponeFireReadyTicks; // 0x1A34
-	float32 m_flPostponeFireReadyFrac; // 0x1A38
-	bool m_bInReload; // 0x1A3C
-	GameTick_t m_nDeployTick; // 0x1A40
-	GameTime_t m_flAttackHoldStartTime; // 0x1A44
-	GameTime_t m_flDroppedAtTime; // 0x1A48
-	bool m_bIsHauledBack; // 0x1A50
-	bool m_bSilencerOn; // 0x1A51
-	GameTime_t m_flTimeSilencerSwitchComplete; // 0x1A54
-	bool m_bIsInStealthReload; // 0x1A58
-	bool m_bInSilentReloadSection; // 0x1A59
-	GameTime_t m_flStealthReloadHoldStartTime; // 0x1A5C
-	bool m_bReloadHeldSinceStart; // 0x1A60
-	float32 m_flWeaponActionPlaybackRate; // 0x1A64
-	int32 m_iOriginalTeamNumber; // 0x1A68
-	int32 m_iMostRecentTeamNumber; // 0x1A6C
-	bool m_bDroppedNearBuyZone; // 0x1A70
-	float32 m_flNextAttackRenderTimeOffset; // 0x1A74
-	bool m_bClearWeaponIdentifyingUGC; // 0x1B20
-	bool m_bVisualsDataSet; // 0x1B21
-	bool m_bUIWeapon; // 0x1B22
-	int32 m_nCustomEconReloadEventId; // 0x1B24
-	bool m_bCanBePickedUp; // 0x1B30
-	GameTime_t m_nextPrevOwnerUseTime; // 0x1B34
-	CHandle< C_CSPlayerPawn > m_hPrevOwner; // 0x1B38
-	GameTick_t m_nDropTick; // 0x1B3C
-	bool m_bWasActiveWeaponWhenDropped; // 0x1B40
-	bool m_donated; // 0x1B64
-	GameTime_t m_fLastShotTime; // 0x1B68
-	bool m_bWasOwnedByCT; // 0x1B6C
-	bool m_bWasOwnedByTerrorist; // 0x1B6D
-	float32 m_flNextClientFireBulletTime; // 0x1B70
-	float32 m_flNextClientFireBulletTime_Repredict; // 0x1B74
-	C_IronSightController m_IronSightController; // 0x1BD0
-	int32 m_iIronSightMode; // 0x1C80
-	GameTime_t m_flLastLOSTraceFailureTime; // 0x1CF8
-	float32 m_flWatTickOffset; // 0x1D58
-	GameTime_t m_flLastShakeTime; // 0x1D6C
+	WeaponGameplayAnimState m_iWeaponGameplayAnimState; // 0x19E8
+	GameTime_t m_flWeaponGameplayAnimStateTimestamp; // 0x19EC
+	GameTime_t m_flInspectCancelCompleteTime; // 0x19F0
+	bool m_bInspectPending; // 0x19F4
+	bool m_bInspectShouldLoop; // 0x19F5
+	int32 m_nLastEmptySoundCmdNum; // 0x1A20
+	bool m_bFireOnEmpty; // 0x1A24
+	CEntityIOOutput m_OnPlayerPickup; // 0x1A28
+	CSWeaponMode m_weaponMode; // 0x1A40
+	float32 m_flTurningInaccuracyDelta; // 0x1A44
+	Vector m_vecTurningInaccuracyEyeDirLast; // 0x1A48
+	float32 m_flTurningInaccuracy; // 0x1A54
+	float32 m_fAccuracyPenalty; // 0x1A58
+	GameTime_t m_flLastAccuracyUpdateTime; // 0x1A5C
+	float32 m_fAccuracySmoothedForZoom; // 0x1A60
+	int32 m_iRecoilIndex; // 0x1A64
+	float32 m_flRecoilIndex; // 0x1A68
+	bool m_bBurstMode; // 0x1A6C
+	GameTime_t m_flLastBurstModeChangeTime; // 0x1A70
+	GameTick_t m_nPostponeFireReadyTicks; // 0x1A74
+	float32 m_flPostponeFireReadyFrac; // 0x1A78
+	bool m_bInReload; // 0x1A7C
+	GameTick_t m_nDeployTick; // 0x1A80
+	GameTime_t m_flAttackHoldStartTime; // 0x1A84
+	GameTime_t m_flDroppedAtTime; // 0x1A88
+	bool m_bIsHauledBack; // 0x1A90
+	bool m_bSilencerOn; // 0x1A91
+	GameTime_t m_flTimeSilencerSwitchComplete; // 0x1A94
+	bool m_bIsInStealthReload; // 0x1A98
+	bool m_bInSilentReloadSection; // 0x1A99
+	GameTime_t m_flStealthReloadHoldStartTime; // 0x1A9C
+	bool m_bReloadHeldSinceStart; // 0x1AA0
+	float32 m_flWeaponActionPlaybackRate; // 0x1AA4
+	int32 m_iOriginalTeamNumber; // 0x1AA8
+	int32 m_iMostRecentTeamNumber; // 0x1AAC
+	bool m_bDroppedNearBuyZone; // 0x1AB0
+	float32 m_flNextAttackRenderTimeOffset; // 0x1AB4
+	bool m_bClearWeaponIdentifyingUGC; // 0x1B60
+	bool m_bVisualsDataSet; // 0x1B61
+	bool m_bUIWeapon; // 0x1B62
+	int32 m_nCustomEconReloadEventId; // 0x1B64
+	bool m_bCanBePickedUp; // 0x1B70
+	GameTime_t m_nextPrevOwnerUseTime; // 0x1B74
+	CHandle< C_CSPlayerPawn > m_hPrevOwner; // 0x1B78
+	GameTick_t m_nDropTick; // 0x1B7C
+	bool m_bWasActiveWeaponWhenDropped; // 0x1B80
+	bool m_donated; // 0x1BA4
+	GameTime_t m_fLastShotTime; // 0x1BA8
+	bool m_bWasOwnedByCT; // 0x1BAC
+	bool m_bWasOwnedByTerrorist; // 0x1BAD
+	float32 m_flNextClientFireBulletTime; // 0x1BB0
+	float32 m_flNextClientFireBulletTime_Repredict; // 0x1BB4
+	C_IronSightController m_IronSightController; // 0x1C10
+	int32 m_iIronSightMode; // 0x1CC0
+	GameTime_t m_flLastLOSTraceFailureTime; // 0x1D38
+	float32 m_flWatTickOffset; // 0x1D98
+	GameTime_t m_flLastShakeTime; // 0x1DAC
 };
 class CTimeline : public IntervalTimer // client
 {
@@ -23757,83 +23760,83 @@ class C_CSPlayerPawn : public C_CSPlayerPawnBase // client
 	bool m_bIsBuyMenuOpen; // 0x15EA
 	GameTime_t m_flTimeOfLastInjury; // 0x15EC
 	GameTime_t m_flNextSprayDecalTime; // 0x15F0
-	int32 m_iRetakesOffering; // 0x1758
-	int32 m_iRetakesOfferingCard; // 0x175C
-	bool m_bRetakesHasDefuseKit; // 0x1760
-	bool m_bRetakesMVPLastRound; // 0x1761
-	int32 m_iRetakesMVPBoostItem; // 0x1764
-	loadout_slot_t m_RetakesMVPBoostExtraUtility; // 0x1768
-	bool m_bNeedToReApplyGloves; // 0x176D
-	C_EconItemView m_EconGloves; // 0x1770
-	uint8 m_nEconGlovesChanged; // 0x1D20
-	bool m_bMustSyncRagdollState; // 0x1D21
-	int32 m_nRagdollDamageBone; // 0x1D24
-	Vector m_vRagdollDamageForce; // 0x1D28
-	char[64] m_szRagdollDamageWeaponName; // 0x1D34
-	bool m_bRagdollDamageHeadshot; // 0x1D74
-	VectorWS m_vRagdollServerOrigin; // 0x1D78
-	GameTime_t m_lastLandTime; // 0x1D84
-	bool m_bOnGroundLastTick; // 0x1D88
-	CHandle< C_CS2HudModelArms > m_hHudModelArms; // 0x1DA8
-	QAngle m_qDeathEyeAngles; // 0x1DAC
-	bool m_bLeftHanded; // 0x1DB8
-	GameTime_t m_fSwitchedHandednessTime; // 0x1DBC
-	float32 m_flViewmodelOffsetX; // 0x1DC0
-	float32 m_flViewmodelOffsetY; // 0x1DC4
-	float32 m_flViewmodelOffsetZ; // 0x1DC8
-	float32 m_flViewmodelFOV; // 0x1DCC
-	uint32[5] m_vecPlayerPatchEconIndices; // 0x1DD0
-	Color m_GunGameImmunityColor; // 0x1E18
-	CUtlVector< C_BulletHitModel* > m_vecBulletHitModels; // 0x1E68
-	bool m_bIsWalking; // 0x1E80
-	EntitySpottedState_t m_entitySpottedState; // 0x1E88
-	bool m_bIsScoped; // 0x1EA0
-	bool m_bResumeZoom; // 0x1EA1
-	bool m_bIsDefusing; // 0x1EA2
-	bool m_bIsGrabbingHostage; // 0x1EA3
-	CSPlayerBlockingUseAction_t m_iBlockingUseActionInProgress; // 0x1EA4
-	GameTime_t m_flEmitSoundTime; // 0x1EA8
-	GameTime_t m_flEmitSoundTime_Client; // 0x1EAC
-	bool m_bInNoDefuseArea; // 0x1EB0
-	int32 m_nWhichBombZone; // 0x1EB4
-	int32 m_iShotsFired; // 0x1EB8
-	float32 m_flFlinchStack; // 0x1EBC
-	float32 m_flVelocityModifier; // 0x1EC0
-	bool m_bWaitForNoAttack; // 0x1EC4
-	float32 m_ignoreLadderJumpTime; // 0x1EC8
-	bool m_bKilledByHeadshot; // 0x1ECD
-	int32 m_ArmorValue; // 0x1ED0
-	uint16 m_unCurrentEquipmentValue; // 0x1ED4
-	uint16 m_unRoundStartEquipmentValue; // 0x1ED6
-	uint16 m_unFreezetimeEndEquipmentValue; // 0x1ED8
-	CEntityIndex m_nLastKillerIndex; // 0x1EDC
-	bool m_bOldIsScoped; // 0x1EE0
-	bool m_bHasDeathInfo; // 0x1EE1
-	float32 m_flDeathInfoTime; // 0x1EE4
-	VectorWS m_vecDeathInfoOrigin; // 0x1EE8
-	GameTime_t m_grenadeParameterStashTime; // 0x1F20
-	bool m_bGrenadeParametersStashed; // 0x1F24
-	QAngle m_angStashedShootAngles; // 0x1F28
-	VectorWS m_vecStashedGrenadeThrowPosition; // 0x1F34
-	VectorWS m_vecStashedGrenadeThrowPawnCenter; // 0x1F40
-	Vector m_vecStashedVelocity; // 0x1F4C
-	float32 m_flInterpolatedInaccuracy; // 0x1F58
-	bool m_bShouldAutobuyDMWeapons; // 0x3500
-	GameTime_t m_fImmuneToGunGameDamageTime; // 0x3504
-	bool m_bGunGameImmunity; // 0x3508
-	GameTime_t m_fImmuneToGunGameDamageTimeLast; // 0x350C
-	float32 m_flBigHeadScale; // 0x3510
-	float32 m_fMolotovDamageTime; // 0x3514
-	ParticleIndex_t m_nPlayerInfernoBodyFx; // 0x3588
-	QAngle m_angEyeAngles; // 0x3600
-	GameTime_t[4] m_arrOldEyeAnglesTimes; // 0x3690
-	QAngle[4] m_arrOldEyeAngles; // 0x36A0
-	QAngle m_angEyeAnglesVelocity; // 0x36D0
-	CEntityIndex m_iIDEntIndex; // 0x36DC
-	CountdownTimer m_delayTargetIDTimer; // 0x36E0
-	CEntityIndex m_iTargetItemEntIdx; // 0x36F8
-	CEntityIndex m_iOldIDEntIndex; // 0x36FC
-	CountdownTimer m_holdTargetIDTimer; // 0x3700
+	int32 m_iRetakesOffering; // 0x1788
+	int32 m_iRetakesOfferingCard; // 0x178C
+	bool m_bRetakesHasDefuseKit; // 0x1790
+	bool m_bRetakesMVPLastRound; // 0x1791
+	int32 m_iRetakesMVPBoostItem; // 0x1794
+	loadout_slot_t m_RetakesMVPBoostExtraUtility; // 0x1798
+	bool m_bNeedToReApplyGloves; // 0x179D
+	C_EconItemView m_EconGloves; // 0x17A0
+	uint8 m_nEconGlovesChanged; // 0x1D50
+	bool m_bMustSyncRagdollState; // 0x1D51
+	int32 m_nRagdollDamageBone; // 0x1D54
+	Vector m_vRagdollDamageForce; // 0x1D58
+	char[64] m_szRagdollDamageWeaponName; // 0x1D64
+	bool m_bRagdollDamageHeadshot; // 0x1DA4
+	VectorWS m_vRagdollServerOrigin; // 0x1DA8
+	GameTime_t m_lastLandTime; // 0x1DB4
+	bool m_bOnGroundLastTick; // 0x1DB8
+	CHandle< C_CS2HudModelArms > m_hHudModelArms; // 0x1DD8
+	QAngle m_qDeathEyeAngles; // 0x1DDC
+	bool m_bLeftHanded; // 0x1DE8
+	GameTime_t m_fSwitchedHandednessTime; // 0x1DEC
+	float32 m_flViewmodelOffsetX; // 0x1DF0
+	float32 m_flViewmodelOffsetY; // 0x1DF4
+	float32 m_flViewmodelOffsetZ; // 0x1DF8
+	float32 m_flViewmodelFOV; // 0x1DFC
+	uint32[5] m_vecPlayerPatchEconIndices; // 0x1E00
+	Color m_GunGameImmunityColor; // 0x1E48
+	CUtlVector< C_BulletHitModel* > m_vecBulletHitModels; // 0x1E98
+	bool m_bIsWalking; // 0x1EB0
+	EntitySpottedState_t m_entitySpottedState; // 0x1EB8
+	bool m_bIsScoped; // 0x1ED0
+	bool m_bResumeZoom; // 0x1ED1
+	bool m_bIsDefusing; // 0x1ED2
+	bool m_bIsGrabbingHostage; // 0x1ED3
+	CSPlayerBlockingUseAction_t m_iBlockingUseActionInProgress; // 0x1ED4
+	GameTime_t m_flEmitSoundTime; // 0x1ED8
+	GameTime_t m_flEmitSoundTime_Client; // 0x1EDC
+	bool m_bInNoDefuseArea; // 0x1EE0
+	int32 m_nWhichBombZone; // 0x1EE4
+	int32 m_iShotsFired; // 0x1EE8
+	float32 m_flFlinchStack; // 0x1EEC
+	float32 m_flVelocityModifier; // 0x1EF0
+	bool m_bWaitForNoAttack; // 0x1EF4
+	float32 m_ignoreLadderJumpTime; // 0x1EF8
+	bool m_bKilledByHeadshot; // 0x1EFD
+	int32 m_ArmorValue; // 0x1F00
+	uint16 m_unCurrentEquipmentValue; // 0x1F04
+	uint16 m_unRoundStartEquipmentValue; // 0x1F06
+	uint16 m_unFreezetimeEndEquipmentValue; // 0x1F08
+	CEntityIndex m_nLastKillerIndex; // 0x1F0C
+	bool m_bOldIsScoped; // 0x1F10
+	bool m_bHasDeathInfo; // 0x1F11
+	float32 m_flDeathInfoTime; // 0x1F14
+	VectorWS m_vecDeathInfoOrigin; // 0x1F18
+	GameTime_t m_grenadeParameterStashTime; // 0x1F50
+	bool m_bGrenadeParametersStashed; // 0x1F54
+	QAngle m_angStashedShootAngles; // 0x1F58
+	VectorWS m_vecStashedGrenadeThrowPosition; // 0x1F64
+	VectorWS m_vecStashedGrenadeThrowPawnCenter; // 0x1F70
+	Vector m_vecStashedVelocity; // 0x1F7C
+	float32 m_flInterpolatedInaccuracy; // 0x1F88
+	bool m_bShouldAutobuyDMWeapons; // 0x3530
+	GameTime_t m_fImmuneToGunGameDamageTime; // 0x3534
+	bool m_bGunGameImmunity; // 0x3538
+	GameTime_t m_fImmuneToGunGameDamageTimeLast; // 0x353C
+	float32 m_flBigHeadScale; // 0x3540
+	float32 m_fMolotovDamageTime; // 0x3544
+	ParticleIndex_t m_nPlayerInfernoBodyFx; // 0x35B8
+	QAngle m_angEyeAngles; // 0x3630
+	GameTime_t[4] m_arrOldEyeAnglesTimes; // 0x36C0
+	QAngle[4] m_arrOldEyeAngles; // 0x36D0
+	QAngle m_angEyeAnglesVelocity; // 0x3700
+	CEntityIndex m_iIDEntIndex; // 0x370C
+	CountdownTimer m_delayTargetIDTimer; // 0x3710
+	CEntityIndex m_iTargetItemEntIdx; // 0x3728
+	CEntityIndex m_iOldIDEntIndex; // 0x372C
+	CountdownTimer m_holdTargetIDTimer; // 0x3730
 };
 class C_CSGO_TeamIntroTerroristPosition : public C_CSGO_TeamIntroCharacterPosition // client
 {
@@ -23859,15 +23862,14 @@ class C_Hostage : public C_BaseCombatCharacter // client
 	GameTime_t m_flRescueStartTime; // 0x1354
 	GameTime_t m_flGrabSuccessTime; // 0x1358
 	GameTime_t m_flDropStartTime; // 0x135C
-	GameTime_t m_flDeadOrRescuedTime; // 0x1360
-	CountdownTimer m_blinkTimer; // 0x1368
-	VectorWS m_lookAt; // 0x1380
-	CountdownTimer m_lookAroundTimer; // 0x1390
-	bool m_isInit; // 0x13A8
-	AttachmentHandle_t m_eyeAttachment; // 0x13A9
-	AttachmentHandle_t m_chestAttachment; // 0x13AA
-	CBasePlayerController* m_pPredictionOwner; // 0x13B0
-	GameTime_t m_fNewestAlphaThinkTime; // 0x13B8
+	CountdownTimer m_blinkTimer; // 0x1360
+	VectorWS m_lookAt; // 0x1378
+	CountdownTimer m_lookAroundTimer; // 0x1388
+	bool m_isInit; // 0x13A0
+	AttachmentHandle_t m_eyeAttachment; // 0x13A1
+	AttachmentHandle_t m_chestAttachment; // 0x13A2
+	CBasePlayerController* m_pPredictionOwner; // 0x13A8
+	GameTime_t m_fNewestAlphaThinkTime; // 0x13B0
 };
 class C_fogplayerparams_t // client
 {
@@ -24417,7 +24419,7 @@ class C_Chicken : public C_DynamicProp // client
 	bool m_bAttributesInitialized; // 0x1AD8
 	ParticleIndex_t m_hWaterWakeParticles; // 0x1ADC
 	bool m_bIsPreviewModel; // 0x1AE0
-	bool m_bSpawnDyingParticles; // 0x1B68
+	bool m_bSpawnDyingParticles; // 0x1B98
 };
 class C_BasePlayerPawn : public C_BaseCombatCharacter // client
 {
@@ -24502,7 +24504,7 @@ class CBombTarget : public C_BaseTrigger // client
 };
 class C_Knife : public C_CSWeaponBase // client
 {
-	bool m_bFirstAttack; // 0x1F20
+	bool m_bFirstAttack; // 0x1F60
 };
 class C_CSGO_TerroristWingmanIntroCamera : public C_CSGO_TeamPreviewCamera // client
 {
@@ -24728,20 +24730,20 @@ class CPulseCell_Inflow_EntOutputHandler : public CPulseCell_Inflow_BaseEntrypoi
 };
 class C_BaseCSGrenade : public C_CSWeaponBase // client
 {
-	bool m_bClientPredictDelete; // 0x1F20
-	bool m_bRedraw; // 0x1F21
-	bool m_bIsHeldByPlayer; // 0x1F22
-	bool m_bPinPulled; // 0x1F23
-	bool m_bJumpThrow; // 0x1F24
-	bool m_bThrowAnimating; // 0x1F25
-	GameTime_t m_fThrowTime; // 0x1F28
-	float32 m_flThrowStrength; // 0x1F30
-	GameTime_t m_fDropTime; // 0x1FA8
-	GameTime_t m_fPinPullTime; // 0x1FAC
-	bool m_bJustPulledPin; // 0x1FB0
-	GameTick_t m_nNextHoldTick; // 0x1FB4
-	float32 m_flNextHoldFrac; // 0x1FB8
-	CHandle< C_CSWeaponBase > m_hSwitchToWeaponAfterThrow; // 0x1FBC
+	bool m_bClientPredictDelete; // 0x1F60
+	bool m_bRedraw; // 0x1F61
+	bool m_bIsHeldByPlayer; // 0x1F62
+	bool m_bPinPulled; // 0x1F63
+	bool m_bJumpThrow; // 0x1F64
+	bool m_bThrowAnimating; // 0x1F65
+	GameTime_t m_fThrowTime; // 0x1F68
+	float32 m_flThrowStrength; // 0x1F70
+	GameTime_t m_fDropTime; // 0x1FE8
+	GameTime_t m_fPinPullTime; // 0x1FEC
+	bool m_bJustPulledPin; // 0x1FF0
+	GameTick_t m_nNextHoldTick; // 0x1FF4
+	float32 m_flNextHoldFrac; // 0x1FF8
+	CHandle< C_CSWeaponBase > m_hSwitchToWeaponAfterThrow; // 0x1FFC
 };
 class CFilterAttributeInt : public CBaseFilter // client
 {
@@ -24935,8 +24937,8 @@ class C_TintController : public C_BaseEntity // client
 };
 class C_WeaponBaseItem : public C_CSWeaponBase // client
 {
-	bool m_bSequenceInProgress; // 0x1F20
-	bool m_bRedraw; // 0x1F21
+	bool m_bSequenceInProgress; // 0x1F60
+	bool m_bRedraw; // 0x1F61
 };
 class CWaterSplasher : public C_BaseModelEntity // client
 {
@@ -24969,7 +24971,7 @@ class CPulseCell_LimitCount::InstanceState_t // pulse_runtime_lib
 };
 class C_WeaponCZ75a : public C_CSWeaponBaseGun // client
 {
-	bool m_bMagazineRemoved; // 0x1F50
+	bool m_bMagazineRemoved; // 0x1F90
 };
 class C_DynamicLight : public C_BaseModelEntity // client
 {
@@ -25240,13 +25242,13 @@ class CPulseCell_Outflow_CycleOrdered : public CPulseCell_BaseFlow // pulse_runt
 };
 class C_CSWeaponBaseGun : public C_CSWeaponBase // client
 {
-	int32 m_zoomLevel; // 0x1F20
-	int32 m_iBurstShotsRemaining; // 0x1F24
-	int32 m_iSilencerBodygroup; // 0x1F28
-	int32 m_silencedModelIndex; // 0x1F38
-	bool m_inPrecache; // 0x1F3C
-	bool m_bNeedsBoltAction; // 0x1F3D
-	int32 m_nRevolverCylinderIdx; // 0x1F40
+	int32 m_zoomLevel; // 0x1F60
+	int32 m_iBurstShotsRemaining; // 0x1F64
+	int32 m_iSilencerBodygroup; // 0x1F68
+	int32 m_silencedModelIndex; // 0x1F78
+	bool m_inPrecache; // 0x1F7C
+	bool m_bNeedsBoltAction; // 0x1F7D
+	int32 m_nRevolverCylinderIdx; // 0x1F80
 };
 class C_CSGameRulesProxy : public C_GameRulesProxy // client
 {
@@ -26229,8 +26231,8 @@ class C_ModelPointEntity : public C_BaseModelEntity // client
 };
 class C_CSGO_PreviewPlayer : public C_CSPlayerPawn // client
 {
-	CGlobalSymbol m_animgraphCharacterModeString; // 0x3720
-	float32 m_flInitialModelScale; // 0x3728
+	CGlobalSymbol m_animgraphCharacterModeString; // 0x3750
+	float32 m_flInitialModelScale; // 0x3758
 };
 class C_RectLight : public C_BarnLight // client
 {
@@ -26539,8 +26541,8 @@ class C_LocalTempEntity : public CBaseAnimGraph // client
 };
 class C_WeaponTaser : public C_CSWeaponBaseGun // client
 {
-	GameTime_t m_fFireTime; // 0x1F50
-	int32 m_nLastAttackTick; // 0x1F54
+	GameTime_t m_fFireTime; // 0x1F90
+	int32 m_nLastAttackTick; // 0x1F94
 };
 class C_PointEntity : public C_BaseEntity // client
 {
@@ -26716,6 +26718,7 @@ class CMapInfo : public C_PointEntity // client
 	float32 m_flEnvPuddleRippleDirection; // 0x0624
 	float32 m_flEnvWetnessCoverage; // 0x0628
 	float32 m_flEnvWetnessDryingAmount; // 0x062C
+	bool m_bFrostEnabled; // 0x0630
 };
 class C_CSGO_EndOfMatchCamera : public C_CSGO_TeamPreviewCamera // client
 {
